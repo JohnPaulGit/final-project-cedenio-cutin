@@ -17,24 +17,23 @@ US1: As a customer, I want to see today's menu with prices so that I can decide 
 US - User Story
 -->
 
-### Feature: 
-US1:
+### Feature: Catalog Browsing
+US1: As a small-scale farmer, I want to filter farming tools by category so that I can view only the type of equipment I need.
 
-US2:
+US2: As a small-scale farmer, I want to search farming tools by keyword so that I can locate a specific tool by name.
 
-US3:
+US3: As a small-scale farmer, I want to filter farming tools by maximum daily rental rate so that I can find equipment within my budget.
 
-### Feature: 
-US1:
+### Feature: Tool Details
+US4: As a small-scale farmer, I want to click thumbnail images to update the main equipment photo so that I can inspect the tool from different angles.
 
-US2:
+US5: As a small-scale farmer, I want to view a tool's condition description so that I can check its working state before renting.
 
-US3:
+US6: As a small-scale farmer, I want to view a tool's pickup location card with a map pin so that I can verify where to collect the equipment.
 
-### Feature:
-US1:
+### Feature: Rental Inquiries
+US7: As a small-scale farmer, I want to submit a rental inquiry with the tool name, rental date, and short description so that I can request equipment from a local owner.
 
-US2:
+US8: As a small-scale farmer, I want to list an idle farming tool with its daily rental rate so that nearby farmers can request to borrow it.
 
-US3:
-
+US9: As a small-scale farmer, I want to view submitted rental inquiries so that I can check which borrowers requested my equipment.
