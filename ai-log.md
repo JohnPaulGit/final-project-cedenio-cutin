@@ -45,9 +45,9 @@ Minimum of 5 meaningful AI logs.
 - **User story:** Homepage Structure ( index.html )
 - **What I asked:** I asked the AI to help me structure the homepage of my project, including the header, and main content.
 - **What the AI suggested:** The AI suggested a basic HTML structure with semantic tags for the header, and main content. It also recommended including a navigation bar and a hero section for the homepage.
-- **What I changed or rejected, and why:** I accepted the AI's suggestions for the overall structure but modified the navigation bar to include additional links: Rent, Lend, and About Us.
+- **What I changed or rejected, and why:** I accepted the AI's suggestions for the overall structure but I adjusted the main content from the header so it would be more understandable.
 - **How I tested it:** I opened the HTML file in a browser to ensure that the structure was displayed correctly and that all links in the navigation bar were functional.
-- **What I learned:** I learned how to use semantic HTML tags effectively to create a well-structured homepage layout.
+- **What I learned:** I learned how to handle both main content and header semantically in HTML.
 
 ## Entry 2: 27/11/2026
 - **User story:** [US# and short title]
