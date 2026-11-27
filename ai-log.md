@@ -41,10 +41,18 @@ EXAMPLE:
 Minimum of 5 meaningful AI logs.
 -->
 
-## Entry 1: [Date]
-- **User story:**
-- **What I asked:**
-- **What the AI suggested:**
-- **What I changed or rejected, and why:**
-- **How I tested it:**
-- **What I learned:**
+## Entry 1: 27/11/2026
+- **User story:** Homepage Structure ( index.html )
+- **What I asked:** I asked the AI to help me structure the homepage of my project, including the header, and main content.
+- **What the AI suggested:** The AI suggested a basic HTML structure with semantic tags for the header, and main content. It also recommended including a navigation bar and a hero section for the homepage.
+- **What I changed or rejected, and why:** I accepted the AI's suggestions for the overall structure but modified the navigation bar to include additional links: Rent, Lend, and About Us.
+- **How I tested it:** I opened the HTML file in a browser to ensure that the structure was displayed correctly and that all links in the navigation bar were functional.
+- **What I learned:** I learned how to use semantic HTML tags effectively to create a well-structured homepage layout.
+
+## Entry 2: 27/11/2026
+- **User story:** [US# and short title]
+- **What I asked:** [Your prompt, or a short summary of it]
+- **What the AI suggested:** [1–2 sentences summarizing the AI's answer]
+- **What I changed or rejected, and why:** [Your decisions in your own words]
+- **How I tested it:** [Which acceptance criteria you checked, and whether each passed]
+- **What I learned:** [One new thing you now understand]
