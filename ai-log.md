@@ -49,10 +49,10 @@ Minimum of 5 meaningful AI logs.
 - **How I tested it:** I opened the HTML file in a browser to ensure that the structure was displayed correctly and that all links in the navigation bar were functional.
 - **What I learned:** I learned how to handle both main content and header semantically in HTML.
 
-## Entry 2: 27/11/2026
-- **User story:** [US# and short title]
-- **What I asked:** [Your prompt, or a short summary of it]
-- **What the AI suggested:** [1–2 sentences summarizing the AI's answer]
-- **What I changed or rejected, and why:** [Your decisions in your own words]
-- **How I tested it:** [Which acceptance criteria you checked, and whether each passed]
-- **What I learned:** [One new thing you now understand]
+## Entry 2: [29/11/2026]
+- **User story:** US1: Filter farming tools by category
+- **What I asked:** A step-by-step plan for US1, then the code one small piece at a time. When the JavaScript was too hard to explain, I asked for a beginner-friendly version.
+- **What the AI suggested:** A `tools` array, the page structure in `app.html`, and filter code in `script.js`, then a simpler version with an `if`, a `for` loop, and small functions. It also gave mobile-first CSS with a one-column grid.
+- **What I changed or rejected, and why:** I rejected the `filter`/`forEach`/`addEventListener` version because I could not explain callbacks yet, and used the plain loop instead. I used `app.html` instead of the AI's `catalog.html`, and made `images/placeholder.svg` because I have no tool photos. I kept the tools and rates as given. [Add anything else you changed.]
+- **How I tested it:** AC1.1, AC1.2 and AC1.3 passed at 360px via inspect by adjusting the width of the browser window.
+- **What I learned:** A plain `for` loop with an `if` and small functions does the same job as `filter` and `forEach`, and is easier to explain.
