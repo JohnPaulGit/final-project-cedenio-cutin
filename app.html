@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment Catalog | AniLend</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <a href="index.html" class="site-name">AniLend</a>
+        <nav>
+            <a href="app.html">Rent</a>
+            <a href="app.html">Lend</a>
+            <a href="index.html#about">About Us</a>
+        </nav>
+    </header>
+
+
+    <main>
+        <h1>Equipment Catalog</h1>
+
+        <div class="category-filter" role="group" aria-label="Filter by category">
+            <button class="category-button" onclick="selectCategory('All')">All</button>
+            <button class="category-button" onclick="selectCategory('Tillers')">Tillers</button>
+            <button class="category-button" onclick="selectCategory('Water Pumps')">Water Pumps</button>
+            <button class="category-button" onclick="selectCategory('Generators')">Generators</button>
+            <button class="category-button" onclick="selectCategory('Sprayers')">Sprayers</button>
+        </div>
+
+        <div id="tool-grid"></div>
+
+        <p id="no-results" hidden>No equipment found</p>
+    </main>
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
