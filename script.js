@@ -61,10 +61,29 @@ function renderCatalog() {
     }
 }
 
+// Marks the selected category button as active.
+function highlightButton() {
+    const buttons = document.querySelectorAll(".category-button");
+
+    for (let i = 0; i < buttons.length; i++) {
+        const button = buttons[i];
+
+        if (button.textContent.trim() === selectedCategory) {
+            button.classList.add("active");
+            button.setAttribute("aria-pressed", "true");
+        } else {
+            button.classList.remove("active");
+            button.setAttribute("aria-pressed", "false");
+        }
+    }
+}
+
 // Runs when a category button is clicked.
 function selectCategory(category) {
     selectedCategory = category;
     renderCatalog();
+    highlightButton();
 }
 
 renderCatalog();
+highlightButton();
