@@ -11,12 +11,23 @@ const tools = [
 ];
 // US1- AC1.1, AC1.2, AC1.3
 const toolGrid = document.getElementById("tool-grid");
+const searchInput = document.getElementById("search-input");
+let activeCategory = "All";
 
 function selectCategory(category) {
+    activeCategory = category;
+    showTools();
+}
+
+function showTools() {
+    const keyword = searchInput.value.toLowerCase().trim();
     let cards = "";
 
     for (const tool of tools) {
-        if (category === "All" || tool.category === category) {
+        const inCategory = activeCategory === "All" || tool.category === activeCategory;
+        const hasKeyword = tool.name.toLowerCase().includes(keyword);
+
+        if (inCategory && hasKeyword) {
             cards += `
                 <article class="tool-card">
                     <img src="${tool.image}" alt="${tool.name}">
@@ -33,4 +44,4 @@ function selectCategory(category) {
     toolGrid.innerHTML = cards;
 }
 
-selectCategory("All");
+showTools();

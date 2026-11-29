@@ -44,3 +44,17 @@ button {
         grid-template-columns: repeat(3, 1fr);
     }
 }
+
+label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+#search-input {
+    width: 100%;
+    max-width: 400px;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
