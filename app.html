@@ -17,6 +17,11 @@
         <h1>Equipment Catalog</h1>
         <label for="search-input">Search tools</label>
         <input type="search" id="search-input" placeholder="Example: Tiller" oninput="showTools()">
+
+        <label for="rate-input">Maximum daily rate (₱)</label>
+        <input type="number" id="rate-input" placeholder="Example: 500" oninput="showTools()">
+        <p id="rate-error" role="alert" hidden>Enter a rate above ₱0</p>
+        
         <div class="category-filter" role="group" aria-label="Filter by category">
             <button type="button" onclick="selectCategory('All')">All</button>
             <button type="button" onclick="selectCategory('Tillers')">Tillers</button>

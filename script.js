@@ -9,9 +9,10 @@ const tools = [
     { id: 8, name: "Compact Generator", category: "Generators", dailyRate: 400, image: "images/placeholder.svg" },
     { id: 9, name: "Diesel Generator", category: "Generators", dailyRate: 1500, image: "images/placeholder.svg" }
 ];
-// US1- AC1.1, AC1.2, AC1.3
 const toolGrid = document.getElementById("tool-grid");
 const searchInput = document.getElementById("search-input");
+const rateInput = document.getElementById("rate-input");
+const rateError = document.getElementById("rate-error");
 let activeCategory = "All";
 
 function selectCategory(category) {
@@ -21,27 +22,21 @@ function selectCategory(category) {
 
 function showTools() {
     const keyword = searchInput.value.toLowerCase().trim();
+    const rateText = rateInput.value.trim();
+    const maxRate = Number(rateText);
+    const invalidRate = rateText !== "" && maxRate <= 0;
+    rateError.hidden = !invalidRate;
+    rateInput.classList.toggle("invalid", invalidRate);
     let cards = "";
-
     for (const tool of tools) {
         const inCategory = activeCategory === "All" || tool.category === activeCategory;
         const hasKeyword = tool.name.toLowerCase().includes(keyword);
-
-        if (inCategory && hasKeyword) {
-            cards += `
-                <article class="tool-card">
-                    <img src="${tool.image}" alt="${tool.name}">
-                    <h2>${tool.name}</h2>
-                    <p>₱${tool.dailyRate} / day</p>
-                </article>`;
+        const withinBudget = rateText === "" || invalidRate || tool.dailyRate <= maxRate;
+        if (inCategory && hasKeyword && withinBudget) {
+            cards += `<article class="tool-card"><img src="${tool.image}" alt="${tool.name}"><h2>${tool.name}</h2><p>₱${tool.dailyRate} / day</p></article>`;
         }
     }
-
-    if (cards === "") {
-        cards = "<p>No equipment found</p>";
-    }
-
+    if (cards === "") cards = "<p>No equipment found</p>";
     toolGrid.innerHTML = cards;
 }
-
 showTools();

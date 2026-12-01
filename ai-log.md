@@ -45,7 +45,7 @@ Minimum of 5 meaningful AI logs.
 - **User story:** Homepage Structure ( index.html )
 - **What I asked:** I asked the AI to help me structure the homepage of my project, including the header, and main content.
 - **What the AI suggested:** The AI suggested a basic HTML structure with semantic tags for the header, and main content. It also recommended including a navigation bar and a hero section for the homepage.
-- **What I changed or rejected, and why:** I accepted the AI's suggestions for the overall structure moved the hero, categories, and About Us sections out of header into main.
+- **What I changed or rejected, and why:** I accepted the AI's suggestions for the overall structure I, however, moved the hero, categories, and About Us sections out of header and then into main.
 - **How I tested it:** I opened the HTML file in a browser to ensure that the structure was displayed correctly and that all links in the navigation bar were functional.
 - **What I learned:** I learned how to handle both main content and header semantically in HTML.
 
@@ -72,3 +72,11 @@ Minimum of 5 meaningful AI logs.
 - **What I changed or rejected, and why:** I chose the shorter showTools version that reads the search box value directly instead of creating an extra searchKeyword variable and searchTools function. I also skipped the active button highlight since no acceptance criterion requires it, and kept the 400px max width so the box does not stretch too wide on a laptop.
 - **How I tested it:** AC2.1 passed when typing Tiller showed only the 3 tillers. AC2.2 passed when typing xyz showed zero cards and the no equipment found message. AC2.3 passed when clearing the search box under Water Pumps brought back only the 3 pumps, and AC1.3 still passed at 360px.
 - **What I learned:** Combining the category check and keyword check with && inside one loop filters both at the same time, and an empty search input automatically matches every tool name.
+
+## Entry 5: 02/12/2026
+- **User story:** US3: Filter farming tools by maximum daily rental rate
+- **What I asked:** A short step-by-step plan and simple code to add a max daily rate filter with zero and negative number validation across app.html, script.js, and styles.css.
+- **What the AI suggested:** Adding a number input and hidden error message in app.html, checking the budget and non-positive values inside the existing showTools function in script.js, and sharing input styles plus red error styling in styles.css.
+- **What I changed or rejected, and why:** I kept all filtering inside the single showTools loop instead of writing separate functions, and I skipped the HTML min attribute so JavaScript handles the error message directly.
+- **How I tested it:** AC3.1 passed when entering 500 showed only the 4 tools priced at 500 or below. AC3.2 passed when entering 100 showed zero cards and the no equipment found message. AC3.3 passed when entering 0 and -50 showed the red border and error text while rejecting the filter. Mobile layout also passed at 360px with no horizontal scroll.
+- **What I learned:** Reading the input value as text first lets me separate an empty box from zero, and classList.toggle makes adding and removing error styles simple.
