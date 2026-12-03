@@ -42,41 +42,33 @@ Minimum of 5 meaningful AI logs.
 -->
 
 ## Entry 1: 27/11/2026
-- **User story:** Homepage Structure ( index.html )
-- **What I asked:** I asked the AI to help me structure the homepage of my project, including the header, and main content.
-- **What the AI suggested:** The AI suggested a basic HTML structure with semantic tags for the header, and main content. It also recommended including a navigation bar and a hero section for the homepage.
-- **What I changed or rejected, and why:** I accepted the AI's suggestions for the overall structure I, however, moved the hero, categories, and About Us sections out of header and then into main.
-- **How I tested it:** I opened the HTML file in a browser to ensure that the structure was displayed correctly and that all links in the navigation bar were functional.
-- **What I learned:** I learned how to handle both main content and header semantically in HTML.
+- **User story:** None (Homepage): structure of index.html
+- **What I asked:** A plan and code for the homepage structure: header, nav, hero, categories, and About Us.
+- **What the AI suggested:** Claude gave a 5-step plan: a `<header>` with the site name and a `<nav>` (Rent, Lend, About Us), and a `<main>` with a hero section, a category list, and an About Us section.
+- **What I changed or rejected, and why:** I used the nav links and text as given. My first version had the hero, categories, and About Us sections inside `<header>`, and `<header>` inside `<main>`. After Claude's review, I moved the sections into `<main>`, so `<header>` and `<main>` are separate blocks. Rent and Lend both open app.html until US8.
+- **How I tested it:** I opened index.html in a browser and checked that the page displays correctly and that the nav links work.
+- **What I learned:** `<header>` holds the site name and nav, and `<main>` holds the page content.
 
-## Entry 2: 27/11/2026
-- **User story:** Homepage Structure (index.html)
-- **What I asked:** I asked the AI to help me structure the homepage of my project, including the header and main content.
-- **What the AI suggested:** The AI suggested a basic HTML structure with semantic tags for the header and main content. It also recommended including a navigation bar and a hero section for the homepage.
-- **What I changed or rejected, and why:** I accepted the AI suggestions for the overall structure, but I adjusted the main content from the header so it would be more understandable.
-- **How I tested it:** I opened the HTML file in a browser to ensure that the structure was displayed correctly and that all links in the navigation bar were functional.
-- **What I learned:** I learned how to handle both main content and header semantically in HTML.
-
-## Entry 3: 29/11/2026
+## Entry 2: 29/11/2026
 - **User story:** US1: Filter farming tools by category
-- **What I asked:** A step-by-step plan for US1, then simple code one small piece at a time across app.html, styles.css, and script.js.
-- **What the AI suggested:** A tools array, category buttons in app.html, mobile-first CSS with a one-column grid, and later a simplified single selectCategory function using a for-of loop.
-- **What I changed or rejected, and why:** I rejected the filter, forEach, and addEventListener version and later removed extra helper functions so everything stays in one simple loop I can explain. I also used app.html instead of catalog.html and created images/placeholder.svg since I have no tool photos yet.
-- **How I tested it:** AC1.1, AC1.2, and AC1.3 all passed by clicking Water Pumps and Sprayers and checking the 360px mobile width in browser DevTools.
-- **What I learned:** A plain for-of loop with an if statement does the same job as filter and forEach, and is much easier to explain.
+- **What I asked:** A step-by-step plan for US1, then code in small pieces for app.html, styles.css, and script.js. I asked for a different version when I could not explain the first JavaScript.
+- **What the AI suggested:** Claude: a `tools` array, category buttons, and a filter using `filter`, `forEach`, and `addEventListener`, then a `for` loop with helper functions. Gemini: one `selectCategory` function with a `for...of` loop and an `if`, and CSS with a one-column grid (3 columns from 600px).
+- **What I changed or rejected, and why:** I rejected the `filter`/`forEach`/`addEventListener` version because I could not explain how callbacks work. I used Gemini's single function, which removed the helper functions and the separate no-results line. The first plan named the page `catalog.html`, but my App page is `app.html`, so I used `app.html`. I made `images/placeholder.svg` because I have no tool photos, and I kept the tools and rates as given.
+- **How I tested it:** AC1.1, AC1.2, and AC1.3 passed. I clicked Water Pumps and Sprayers and checked the 360px width in browser via inspect.
+- **What I learned:** A `for...of` loop with an `if` does the same job as `filter` and `forEach`, and I can explain each line.
 
-## Entry 4: 30/11/2026
+## Entry 3: 30/11/2026
 - **User story:** US2: Search farming tools by keyword
-- **What I asked:** A step-by-step plan and simple code to add keyword search to app.html, styles.css, and script.js, while comparing suggestions from Gemini and Claude.
-- **What the AI suggested:** Adding a label and search input with oninput in app.html, combining category and keyword checks inside one showTools function in script.js, and styling the search bar with a 400px max width in styles.css.
-- **What I changed or rejected, and why:** I chose the shorter showTools version that reads the search box value directly instead of creating an extra searchKeyword variable and searchTools function. I also skipped the active button highlight since no acceptance criterion requires it, and kept the 400px max width so the box does not stretch too wide on a laptop.
-- **How I tested it:** AC2.1 passed when typing Tiller showed only the 3 tillers. AC2.2 passed when typing xyz showed zero cards and the no equipment found message. AC2.3 passed when clearing the search box under Water Pumps brought back only the 3 pumps, and AC1.3 still passed at 360px.
-- **What I learned:** Combining the category check and keyword check with && inside one loop filters both at the same time, and an empty search input automatically matches every tool name.
+- **What I asked:** A plan and code to add keyword search to app.html, styles.css, and script.js. I compared Claude's and Gemini's versions.
+- **What the AI suggested:** A label and search box with `oninput` in app.html, one `showTools()` function in script.js that checks category and keyword together, and a search box style with a 400px maximum width in styles.css.
+- **What I changed or rejected, and why:** I chose Gemini's shorter `showTools()`, which reads the search box directly, instead of Claude's `searchKeyword` variable and `searchTools()` function. I skipped the active-button highlight because no AC requires it. I kept the 400px maximum width so the box does not stretch across a laptop screen.
+- **How I tested it:** AC2.1 passed: "Tiller" showed only the 3 tillers. AC2.2 passed: "xyz" showed zero cards and "No equipment found". AC2.3 passed: clearing the box under Water Pumps brought back the 3 pumps. AC1.3 still passed at 360px.
+- **What I learned:** `&&` lets one loop check the category and the keyword together, and search box that matches every tool name.
 
-## Entry 5: 02/12/2026
+## Entry 4: 02/12/2026
 - **User story:** US3: Filter farming tools by maximum daily rental rate
-- **What I asked:** A short step-by-step plan and simple code to add a max daily rate filter with zero and negative number validation across app.html, script.js, and styles.css.
-- **What the AI suggested:** Adding a number input and hidden error message in app.html, checking the budget and non-positive values inside the existing showTools function in script.js, and sharing input styles plus red error styling in styles.css.
-- **What I changed or rejected, and why:** I kept all filtering inside the single showTools loop instead of writing separate functions, and I skipped the HTML min attribute so JavaScript handles the error message directly.
-- **How I tested it:** AC3.1 passed when entering 500 showed only the 4 tools priced at 500 or below. AC3.2 passed when entering 100 showed zero cards and the no equipment found message. AC3.3 passed when entering 0 and -50 showed the red border and error text while rejecting the filter. Mobile layout also passed at 360px with no horizontal scroll.
-- **What I learned:** Reading the input value as text first lets me separate an empty box from zero, and classList.toggle makes adding and removing error styles simple.
+- **What I asked:** A plan and code for a maximum daily rate filter that rejects 0 and negative numbers, in app.html, script.js, and styles.css. I compared Claude's and Gemini's plans.
+- **What the AI suggested:** Claude: a number box with a hidden error line in app.html, and an empty box meaning no limit. Gemini: the budget check inside `showTools()` and the red error styles in script.js and styles.css.
+- **What I changed or rejected, and why:** I proposed two boxes (minimum and maximum), then kept one maximum box, because US3 and AC3.1 to AC3.3 say "maximum" and a minimum of ₱0 is already covered. I kept all filtering in the single `showTools()` loop instead of adding functions, and skipped the HTML `min` attribute so JavaScript shows the error. Claude's review found that `.error-text` was unused because the error line had no class, so I added `class="error-text"` to it.
+- **How I tested it:** AC3.1 passed: 500 showed the 4 tools at ₱500 or below. AC3.2 passed: 100 showed zero cards and "No equipment found". AC3.3 passed: 0 and -50 showed the error text and red border and did not filter. AC1.3 still passed at 360px.
+- **What I learned:** Reading the box value as text lets me tell an empty box from 0, and `classList.toggle` adds and removes the error style.
