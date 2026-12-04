@@ -63,7 +63,7 @@ Minimum of 5 meaningful AI logs.
 - **What the AI suggested:** A label and search box with `oninput` in app.html, one `showTools()` function in script.js that checks category and keyword together, and a search box style with a 400px maximum width in styles.css.
 - **What I changed or rejected, and why:** I chose Gemini's shorter `showTools()`, which reads the search box directly, instead of Claude's `searchKeyword` variable and `searchTools()` function. I skipped the active-button highlight because no AC requires it. I kept the 400px maximum width so the box does not stretch across a laptop screen.
 - **How I tested it:** AC2.1 passed: "Tiller" showed only the 3 tillers. AC2.2 passed: "xyz" showed zero cards and "No equipment found". AC2.3 passed: clearing the box under Water Pumps brought back the 3 pumps. AC1.3 still passed at 360px.
-- **What I learned:** `&&` lets one loop check the category and the keyword together, and search box that matches every tool name.
+- **What I learned:** `&&` lets one loop check the category and the keyword together, and an empty search box matches every tool name.
 
 ## Entry 4: 02/12/2026
 - **User story:** US3: Filter farming tools by maximum daily rental rate

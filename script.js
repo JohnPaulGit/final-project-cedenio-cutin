@@ -1,13 +1,15 @@
+const threePhotos = ["images/placeholder.svg", "images/placeholder-2.svg", "images/placeholder-3.svg"];
+
 const tools = [
-    { id: 1, name: "Rotary Tiller", category: "Tillers", dailyRate: 700, image: "images/placeholder.svg" },
-    { id: 2, name: "Mini Power Tiller", category: "Tillers", dailyRate: 450, image: "images/placeholder.svg" },
-    { id: 3, name: "Large Power Tiller", category: "Tillers", dailyRate: 1200, image: "images/placeholder.svg" },
-    { id: 4, name: "Gasoline Water Pump", category: "Water Pumps", dailyRate: 350, image: "images/placeholder.svg" },
-    { id: 5, name: "Diesel Water Pump", category: "Water Pumps", dailyRate: 500, image: "images/placeholder.svg" },
-    { id: 6, name: "Submersible Water Pump", category: "Water Pumps", dailyRate: 650, image: "images/placeholder.svg" },
-    { id: 7, name: "Portable Generator", category: "Generators", dailyRate: 800, image: "images/placeholder.svg" },
-    { id: 8, name: "Compact Generator", category: "Generators", dailyRate: 400, image: "images/placeholder.svg" },
-    { id: 9, name: "Diesel Generator", category: "Generators", dailyRate: 1500, image: "images/placeholder.svg" }
+    { id: 1, name: "Rotary Tiller", category: "Tillers", dailyRate: 700, photos: threePhotos },
+    { id: 2, name: "Mini Power Tiller", category: "Tillers", dailyRate: 450, photos: threePhotos },
+    { id: 3, name: "Large Power Tiller", category: "Tillers", dailyRate: 1200, photos: threePhotos },
+    { id: 4, name: "Gasoline Water Pump", category: "Water Pumps", dailyRate: 350, photos: threePhotos },
+    { id: 5, name: "Diesel Water Pump", category: "Water Pumps", dailyRate: 500, photos: threePhotos },
+    { id: 6, name: "Submersible Water Pump", category: "Water Pumps", dailyRate: 650, photos: threePhotos },
+    { id: 7, name: "Portable Generator", category: "Generators", dailyRate: 800, photos: threePhotos },
+    { id: 8, name: "Compact Generator", category: "Generators", dailyRate: 400, photos: threePhotos },
+    { id: 9, name: "Diesel Generator", category: "Generators", dailyRate: 1500, photos: ["images/placeholder.svg"] }
 ];
 const toolGrid = document.getElementById("tool-grid");
 const searchInput = document.getElementById("search-input");
@@ -33,10 +35,50 @@ function showTools() {
         const hasKeyword = tool.name.toLowerCase().includes(keyword);
         const withinBudget = rateText === "" || invalidRate || tool.dailyRate <= maxRate;
         if (inCategory && hasKeyword && withinBudget) {
-            cards += `<article class="tool-card"><img src="${tool.image}" alt="${tool.name}"><h2>${tool.name}</h2><p>₱${tool.dailyRate} / day</p></article>`;
+            cards += `<article class="tool-card">
+            <a class="card-link" href="detail.html?id=${tool.id}">
+            <img src="${tool.photos[0]}" alt="${tool.name}">
+            <h2>${tool.name}</h2>
+            <p>₱${tool.dailyRate} / day</p>
+            </a>
+            </article>`;
         }
     }
     if (cards === "") cards = "<p>No equipment found</p>";
     toolGrid.innerHTML = cards;
 }
-showTools();
+if (toolGrid) {
+    showTools();
+}
+
+const mainPhoto = document.getElementById("main-photo");
+const thumbList = document.getElementById("thumb-list");
+
+function selectPhoto(photoSrc, clickedBtn) {
+    mainPhoto.src = photoSrc;
+    for (const btn of document.querySelectorAll(".thumb")) {
+        btn.classList.remove("active");
+    }
+    clickedBtn.classList.add("active");
+}
+function showToolDetail() {
+    const id = Number(new URLSearchParams(window.location.search).get("id"));
+    let currentTool = tools[0];
+    for (const tool of tools) {
+        if (tool.id === id) currentTool = tool;
+    }
+    document.getElementById("tool-name").textContent = currentTool.name;
+    mainPhoto.src = currentTool.photos[0];
+    mainPhoto.alt = currentTool.name;
+    if (currentTool.photos.length <= 1) return;
+    let thumbs = "";
+    for (let i = 0; i < currentTool.photos.length; i++) {
+        const src = currentTool.photos[i];
+        const active = i === 0 ? " active" : "";
+        thumbs += `<button type="button" class="thumb${active}" onclick="selectPhoto('${src}', this)">
+        <img src="${src}" alt="${currentTool.name} view ${i + 1}">
+        </button>`;
+    }
+    thumbList.innerHTML = thumbs;
+}
+if (mainPhoto) showToolDetail();
