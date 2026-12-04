@@ -1,4 +1,5 @@
 # AI Log
+
 <!--
 This file is your record of how you worked with AI (Gemini, ChatGPT, or Claude).
 Using AI is allowed. Hiding it is not. This log shows your instructor that YOU
@@ -42,6 +43,7 @@ Minimum of 5 meaningful AI logs.
 -->
 
 ## Entry 1: 27/11/2026
+
 - **User story:** None (Homepage): structure of index.html
 - **What I asked:** A plan and code for the homepage structure: header, nav, hero, categories, and About Us.
 - **What the AI suggested:** Claude gave a 5-step plan: a `<header>` with the site name and a `<nav>` (Rent, Lend, About Us), and a `<main>` with a hero section, a category list, and an About Us section.
@@ -50,6 +52,7 @@ Minimum of 5 meaningful AI logs.
 - **What I learned:** `<header>` holds the site name and nav, and `<main>` holds the page content.
 
 ## Entry 2: 29/11/2026
+
 - **User story:** US1: Filter farming tools by category
 - **What I asked:** A step-by-step plan for US1, then code in small pieces for app.html, styles.css, and script.js. I asked for a different version when I could not explain the first JavaScript.
 - **What the AI suggested:** Claude: a `tools` array, category buttons, and a filter using `filter`, `forEach`, and `addEventListener`, then a `for` loop with helper functions. Gemini: one `selectCategory` function with a `for...of` loop and an `if`, and CSS with a one-column grid (3 columns from 600px).
@@ -58,6 +61,7 @@ Minimum of 5 meaningful AI logs.
 - **What I learned:** A `for...of` loop with an `if` does the same job as `filter` and `forEach`, and I can explain each line.
 
 ## Entry 3: 30/11/2026
+
 - **User story:** US2: Search farming tools by keyword
 - **What I asked:** A plan and code to add keyword search to app.html, styles.css, and script.js. I compared Claude's and Gemini's versions.
 - **What the AI suggested:** A label and search box with `oninput` in app.html, one `showTools()` function in script.js that checks category and keyword together, and a search box style with a 400px maximum width in styles.css.
@@ -66,9 +70,19 @@ Minimum of 5 meaningful AI logs.
 - **What I learned:** `&&` lets one loop check the category and the keyword together, and an empty search box matches every tool name.
 
 ## Entry 4: 02/12/2026
+
 - **User story:** US3: Filter farming tools by maximum daily rental rate
 - **What I asked:** A plan and code for a maximum daily rate filter that rejects 0 and negative numbers, in app.html, script.js, and styles.css. I compared Claude's and Gemini's plans.
 - **What the AI suggested:** Claude: a number box with a hidden error line in app.html, and an empty box meaning no limit. Gemini: the budget check inside `showTools()` and the red error styles in script.js and styles.css.
 - **What I changed or rejected, and why:** I proposed two boxes (minimum and maximum), then kept one maximum box, because US3 and AC3.1 to AC3.3 say "maximum" and a minimum of ₱0 is already covered. I kept all filtering in the single `showTools()` loop instead of adding functions, and skipped the HTML `min` attribute so JavaScript shows the error. Claude's review found that `.error-text` was unused because the error line had no class, so I added `class="error-text"` to it.
 - **How I tested it:** AC3.1 passed: 500 showed the 4 tools at ₱500 or below. AC3.2 passed: 100 showed zero cards and "No equipment found". AC3.3 passed: 0 and -50 showed the error text and red border and did not filter. AC1.3 still passed at 360px.
 - **What I learned:** Reading the box value as text lets me tell an empty box from 0, and `classList.toggle` adds and removes the error style.
+
+## Entry 5: 04/12/2026
+
+- **User story:** US4: Click thumbnail images to update the main equipment photo
+- - **What I asked:** A plan and code for a detail page where clicking a thumbnail changes the main photo, then a review and fix when clicking thumbnails did not update the photo. I compared Claude's plan with Gemini's.
+- **What the AI suggested:** Claude: extra placeholder photos, a `photos` list per tool, and card links to `detail.html?id=...`. Gemini: the detail page, the thumbnail buttons, and the thumbnail CSS.
+- **What I changed or rejected, and why:** I replaced `image` with `photos` so each tool's photos live in one place, and kept one `script.js` with `if` guards so `detail.html` does not error on catalog code. I used a plain `for...of` loop instead of `.find()` because I cannot explain callbacks yet. A wrong id showed the Rotary Tiller with no warning, so I made it show "Tool not found". I added `role="group"`, `aria-label`, and `aria-pressed` so screen readers know which thumbnail is selected.
+- **How I tested it:** I checked each result against the acceptance criteria of US4. AC4.1 passed: clicking a thumbnail changed the main photo. AC4.2 passed: the clicked thumbnail had the active border. AC4.3 passed: the Diesel Generator showed one photo and no thumbnails.
+- **What I learned:** `URLSearchParams` reads the tool id from the address, and `Number()` makes it match `tool.id`.

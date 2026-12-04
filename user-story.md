@@ -1,4 +1,5 @@
 # User Stories
+
 <!--
 A user story describes ONE thing a user wants to do, from their point of view.
 Write 3–5 stories using this format:
@@ -18,6 +19,7 @@ US - User Story
 -->
 
 ### Feature: Catalog Browsing
+
 US1: As a small-scale farmer, I want to filter farming tools by category so that I can view only the type of equipment I need.
 
 US2: As a small-scale farmer, I want to search farming tools by keyword so that I can locate a specific tool by name.
@@ -25,6 +27,7 @@ US2: As a small-scale farmer, I want to search farming tools by keyword so that 
 US3: As a small-scale farmer, I want to filter farming tools by maximum daily rental rate so that I can find equipment within my budget.
 
 ### Feature: Tool Details
+
 US4: As a small-scale farmer, I want to click thumbnail images to update the main equipment photo so that I can inspect the tool from different angles.
 
 US5: As a small-scale farmer, I want to view a tool's condition description so that I can check its working state before renting.
@@ -32,6 +35,7 @@ US5: As a small-scale farmer, I want to view a tool's condition description so t
 US6: As a small-scale farmer, I want to view a tool's pickup location card with a map pin so that I can verify where to collect the equipment.
 
 ### Feature: Rental Inquiries
+
 US7: As a small-scale farmer, I want to submit a rental inquiry with the tool name, rental date, and short description so that I can request equipment from a local owner.
 
 US8: As a small-scale farmer, I want to list an idle farming tool with its daily rental rate so that nearby farmers can request to borrow it.
