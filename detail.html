@@ -15,10 +15,21 @@
         <a href="app.html">Catalog</a>
       </nav>
     </header>
+
     <main>
+      <a href="app.html" class="back-link">&larr; Back to Catalog</a>
       <h1 id="tool-name">Tool Details</h1>
       <img id="main-photo" src="images/placeholder.svg" alt="Tool photo" />
       <div id="thumb-list" role="group" aria-label="Tool photos"></div>
+
+      <div id="tool-info">
+        <p><strong>Category:</strong> <span id="tool-category"></span></p>
+        <p id="tool-rate"></p>
+        <section>
+          <h2>Condition</h2>
+          <p id="tool-condition"></p>
+        </section>
+      </div>
     </main>
     <script src="script.js"></script>
   </body>

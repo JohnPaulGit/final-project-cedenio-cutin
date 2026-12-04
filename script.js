@@ -11,6 +11,8 @@ const tools = [
     category: "Tillers",
     dailyRate: 700,
     photos: threePhotos,
+    condition:
+      "Good working condition. Blades sharpened last month; starts easily.",
   },
   {
     id: 2,
@@ -18,6 +20,7 @@ const tools = [
     category: "Tillers",
     dailyRate: 450,
     photos: threePhotos,
+    condition: "",
   },
   {
     id: 3,
@@ -25,6 +28,7 @@ const tools = [
     category: "Tillers",
     dailyRate: 1200,
     photos: threePhotos,
+    condition: "",
   },
   {
     id: 4,
@@ -32,6 +36,7 @@ const tools = [
     category: "Water Pumps",
     dailyRate: 350,
     photos: threePhotos,
+    condition: "",
   },
   {
     id: 5,
@@ -39,6 +44,7 @@ const tools = [
     category: "Water Pumps",
     dailyRate: 500,
     photos: threePhotos,
+    condition: "",
   },
   {
     id: 6,
@@ -46,6 +52,7 @@ const tools = [
     category: "Water Pumps",
     dailyRate: 650,
     photos: threePhotos,
+    condition: "",
   },
   {
     id: 7,
@@ -53,6 +60,7 @@ const tools = [
     category: "Generators",
     dailyRate: 800,
     photos: threePhotos,
+    condition: "",
   },
   {
     id: 8,
@@ -60,6 +68,7 @@ const tools = [
     category: "Generators",
     dailyRate: 400,
     photos: threePhotos,
+    condition: "",
   },
   {
     id: 9,
@@ -67,6 +76,7 @@ const tools = [
     category: "Generators",
     dailyRate: 1500,
     photos: ["images/placeholder.svg"],
+    condition: "",
   },
 ];
 const toolGrid = document.getElementById("tool-grid");
@@ -125,6 +135,7 @@ function selectPhoto(photoSrc, clickedBtn) {
 }
 function showToolDetail() {
   const id = Number(new URLSearchParams(window.location.search).get("id"));
+  const toolInfo = document.getElementById("tool-info");
   let currentTool = null;
   for (const tool of tools) {
     if (tool.id === id) currentTool = tool;
@@ -132,9 +143,18 @@ function showToolDetail() {
   if (currentTool === null) {
     document.getElementById("tool-name").textContent = "Tool not found";
     mainPhoto.hidden = true;
+    toolInfo.hidden = true;
     return;
   }
   document.getElementById("tool-name").textContent = currentTool.name;
+  document.getElementById("tool-category").textContent = currentTool.category;
+  document.getElementById("tool-rate").textContent =
+    `₱${currentTool.dailyRate} / day`;
+
+  const notes = (currentTool.condition || "").trim();
+  document.getElementById("tool-condition").textContent =
+    notes === "" ? "No condition notes provided" : notes;
+
   mainPhoto.src = currentTool.photos[0];
   mainPhoto.alt = currentTool.name;
   if (currentTool.photos.length <= 1) return;

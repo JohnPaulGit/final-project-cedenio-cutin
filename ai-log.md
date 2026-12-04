@@ -81,7 +81,7 @@ Minimum of 5 meaningful AI logs.
 ## Entry 5: 04/12/2026
 
 - **User story:** US4: Click thumbnail images to update the main equipment photo
-- - **What I asked:** A plan and code for a detail page where clicking a thumbnail changes the main photo, then a review and fix when clicking thumbnails did not update the photo. I compared Claude's plan with Gemini's.
+- **What I asked:** A plan and code for a detail page where clicking a thumbnail changes the main photo, then a review and fix when clicking thumbnails did not update the photo. I compared Claude's plan with Gemini's.
 - **What the AI suggested:** Claude: extra placeholder photos, a `photos` list per tool, and card links to `detail.html?id=...`. Gemini: the detail page, the thumbnail buttons, and the thumbnail CSS.
 - **What I changed or rejected, and why:** I replaced `image` with `photos` so each tool's photos live in one place, and kept one `script.js` with `if` guards so `detail.html` does not error on catalog code. I used a plain `for...of` loop instead of `.find()` because I cannot explain callbacks yet. A wrong id showed the Rotary Tiller with no warning, so I made it show "Tool not found". I added `role="group"`, `aria-label`, and `aria-pressed` so screen readers know which thumbnail is selected.
 - **How I tested it:** I checked each result against the acceptance criteria of US4. AC4.1 passed: clicking a thumbnail changed the main photo. AC4.2 passed: the clicked thumbnail had the active border. AC4.3 passed: the Diesel Generator showed one photo and no thumbnails.
