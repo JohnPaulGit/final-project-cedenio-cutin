@@ -56,7 +56,7 @@ US5: As a small-scale farmer, I want to view a tool's condition description so t
 
 US6: As a small-scale farmer, I want to view a tool's pickup location card with a map pin so that I can verify where to collect the equipment.
 
-- AC6.1: Given I am on a tool's detail page, when I view the pickup location card, then I see a map graphic with a location pin indicating the Bukidnon barangay or municipality pickup point.
+- AC6.1: Given I am on a tool's detail page, when I view the pickup location card, then I see a map graphic with a location pin indicating a barangay or municipality pickup point.
 - AC6.2: Given a tool listing omits a street address, when the pickup location card renders, then it displays the municipality pickup point beside the map pin without missing-text errors.
 - AC6.3: Given I view the pickup location card on a 360px mobile screen, when the page renders, then the map graphic and pickup text fit inside the screen width without clipping.
 

@@ -4,6 +4,13 @@ const threePhotos = [
   "images/placeholder-3.svg",
 ];
 
+const pickupLocations = {
+  "Manolo Fortich, Bukidnon": { lat: 8.3672, lng: 124.8644 },
+  "Malaybalay City, Bukidnon": { lat: 8.1575, lng: 125.1278 },
+  "Valencia City, Bukidnon": { lat: 7.9064, lng: 125.0942 },
+  "Impasug-ong, Bukidnon": { lat: 8.3036, lng: 125.0003 },
+};
+
 const tools = [
   {
     id: 1,
@@ -13,6 +20,8 @@ const tools = [
     photos: threePhotos,
     condition:
       "Good working condition. Blades sharpened last month; starts easily.",
+    municipality: "Manolo Fortich, Bukidnon",
+    streetAddress: "",
   },
   {
     id: 2,
@@ -21,6 +30,8 @@ const tools = [
     dailyRate: 450,
     photos: threePhotos,
     condition: "",
+    municipality: "Manolo Fortich, Bukidnon",
+    streetAddress: "Purok 2, Tankulan",
   },
   {
     id: 3,
@@ -29,6 +40,8 @@ const tools = [
     dailyRate: 1200,
     photos: threePhotos,
     condition: "",
+    municipality: "Manolo Fortich, Bukidnon",
+    streetAddress: "Purok 2, Tankulan",
   },
   {
     id: 4,
@@ -37,6 +50,8 @@ const tools = [
     dailyRate: 350,
     photos: threePhotos,
     condition: "",
+    municipality: "Manolo Fortich, Bukidnon",
+    streetAddress: "Purok 2, Tankulan",
   },
   {
     id: 5,
@@ -45,6 +60,8 @@ const tools = [
     dailyRate: 500,
     photos: threePhotos,
     condition: "",
+    municipality: "Manolo Fortich, Bukidnon",
+    streetAddress: "Purok 2, Tankulan",
   },
   {
     id: 6,
@@ -53,6 +70,8 @@ const tools = [
     dailyRate: 650,
     photos: threePhotos,
     condition: "",
+    municipality: "Manolo Fortich, Bukidnon",
+    streetAddress: "Purok 2, Tankulan",
   },
   {
     id: 7,
@@ -61,6 +80,8 @@ const tools = [
     dailyRate: 800,
     photos: threePhotos,
     condition: "",
+    municipality: "Manolo Fortich, Bukidnon",
+    streetAddress: "Purok 2, Tankulan",
   },
   {
     id: 8,
@@ -69,6 +90,8 @@ const tools = [
     dailyRate: 400,
     photos: threePhotos,
     condition: "",
+    municipality: "Manolo Fortich, Bukidnon",
+    streetAddress: "Purok 2, Tankulan",
   },
   {
     id: 9,
@@ -77,6 +100,8 @@ const tools = [
     dailyRate: 1500,
     photos: ["images/placeholder.svg"],
     condition: "",
+    municipality: "Manolo Fortich, Bukidnon",
+    streetAddress: "Purok 2, Tankulan",
   },
 ];
 const toolGrid = document.getElementById("tool-grid");
@@ -154,7 +179,20 @@ function showToolDetail() {
   const notes = (currentTool.condition || "").trim();
   document.getElementById("tool-condition").textContent =
     notes === "" ? "No condition notes provided" : notes;
+  const municipality = (currentTool.municipality || "Bukidnon").trim();
+  const street = (currentTool.streetAddress || "").trim();
+  document.getElementById("tool-pickup").textContent =
+    street === "" ? municipality : `${street}, ${municipality}`;
 
+  const coords = pickupLocations[municipality] || {
+    lat: 8.1575,
+    lng: 125.1278,
+  };
+  const offset = 0.02;
+  const bbox = `${coords.lng - offset},${coords.lat - offset},${coords.lng + offset},${coords.lat + offset}`;
+  const pickupMap = document.getElementById("pickup-map");
+  pickupMap.src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${coords.lat},${coords.lng}`;
+  pickupMap.title = `Pickup location map for ${municipality}`;
   mainPhoto.src = currentTool.photos[0];
   mainPhoto.alt = currentTool.name;
   if (currentTool.photos.length <= 1) return;

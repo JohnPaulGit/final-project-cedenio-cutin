@@ -116,3 +116,24 @@ label {
     font-weight: bold;
     color: #15803d;
 }
+
+.pickup-card {
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+#pickup-map {
+    display: block;
+    width: 100%;
+    height: 200px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+#tool-pickup {
+    margin: 10px 0 0;
+    font-weight: bold;
+    overflow-wrap: break-word;
+}

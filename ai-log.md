@@ -86,3 +86,21 @@ Minimum of 5 meaningful AI logs.
 - **What I changed or rejected, and why:** I replaced `image` with `photos` so each tool's photos live in one place, and kept one `script.js` with `if` guards so `detail.html` does not error on catalog code. I used a plain `for...of` loop instead of `.find()` because I cannot explain callbacks yet. A wrong id showed the Rotary Tiller with no warning, so I made it show "Tool not found". I added `role="group"`, `aria-label`, and `aria-pressed` so screen readers know which thumbnail is selected.
 - **How I tested it:** I checked each result against the acceptance criteria of US4. AC4.1 passed: clicking a thumbnail changed the main photo. AC4.2 passed: the clicked thumbnail had the active border. AC4.3 passed: the Diesel Generator showed one photo and no thumbnails.
 - **What I learned:** `URLSearchParams` reads the tool id from the address, and `Number()` makes it match `tool.id`.
+
+## Entry 6: 04/12/2026
+
+- **User story:** US5: View a tool's condition description
+- **What I asked:** A plan and code to show each tool's category, daily rate, condition notes, and a back link on `detail.html`.
+- **What the AI suggested:** Add a `condition` field to each tool in `script.js`, add a `#tool-info` block and `.back-link` in `detail.html`, show `"No condition notes provided"` when `condition` is blank, and style the block in `styles.css`.
+- **What I changed or rejected, and why:** Removed an extra nested `<main>` tag in `detail.html` after review. Filled `condition` on Tool 1 and left `condition: ""` on Tools 2–9 to test the empty-notes fallback. Kept the JS and CSS as given after checking that `#tool-info` hides when a tool ID is invalid.
+- **How I tested it:** AC5.1 passed: Tool 1 showed name, category, rate (`₱700 / day`), and condition text. AC5.2 passed: tools with `condition: ""` showed `"No condition notes provided"`. AC5.3 passed: clicking `← Back to Catalog` returned to `app.html`.
+- **What I learned:** `.trim()` removes blank spaces before checking if text is empty, and hiding `#tool-info` hides all detail sections at once on an invalid ID.
+
+## Entry 7: 04/12/2026
+
+- **User story:** US6: View a tool's pickup location card with a map pin
+- **What I asked:** Step-by-step code to add a pickup location card with a map pin to `detail.html`, `script.js`, and `styles.css`.
+- **What the AI suggested:** A `pickupLocations` coordinate object and `municipality`/`streetAddress` fields in `script.js`, a `.pickup-card` section with an OpenStreetMap `<iframe>` inside `#tool-info` in `detail.html`, JS to build the embed URL and omit blank street addresses, and mobile CSS in `styles.css`.
+- **What I changed or rejected, and why:** Set all 9 tools to `"Manolo Fortich, Bukidnon"` instead of mixing four municipalities, and cleared `streetAddress` to test AC6.2. Updated AC6.1 wording in `acceptance-criteria.md`. Kept the `<iframe>` and CSS as given after checking that `.pickup-card` hides inside `#tool-info` on invalid IDs.
+- **How I tested it:** AC6.1 passed: each tool displayed the map with a pin at Manolo Fortich. AC6.2 passed: with `streetAddress` empty, `#tool-pickup` showed only `Manolo Fortich, Bukidnon` with no stray comma or error. AC6.3 passed: at 360px width in Inspect, the map and text fit without clipping. Also tested `detail.html?id=999`, which showed `"Tool not found"` and hid the card.
+- **What I learned:** OpenStreetMap's embed URL uses `lng,lat` for `bbox` and `lat,lng` for `marker`, and `width: 100%` keeps an `<iframe>` inside a 360px screen.
