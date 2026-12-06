@@ -34,10 +34,10 @@ US5: As a small-scale farmer, I want to view a tool's condition description so t
 
 US6: As a small-scale farmer, I want to view a tool's pickup location card with a map pin so that I can verify where to collect the equipment.
 
-### Feature: Rental Inquiries
+### Feature: Equipment Rental
 
-US7: As a small-scale farmer, I want to submit a rental inquiry with the tool name, rental date, and short description so that I can request equipment from a local owner.
+US7: As a small-scale farmer, I want to submit a rental inquiry from a tool's detail page so that I can request equipment from a local owner.
 
-US8: As a small-scale farmer, I want to list an idle farming tool with its daily rental rate so that nearby farmers can request to borrow it.
+US8: As a small-scale farmer, I want to list an idle farming tool so that nearby farmers can request to borrow it.
 
 US9: As a small-scale farmer, I want to view submitted rental inquiries so that I can check which borrowers requested my equipment.

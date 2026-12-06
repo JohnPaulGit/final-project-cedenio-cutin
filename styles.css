@@ -51,7 +51,13 @@ label {
 }
 
 #search-input,
-#rate-input {
+#rate-input,
+#inquiry-date,
+#inquiry-description,
+#listing-name,
+#listing-rate,
+#listing-category,
+#listing-municipality {
     width: 100%;
     max-width: 400px;
     min-height: 44px;
@@ -60,7 +66,7 @@ label {
     margin-bottom: 12px;
 }
 
-#rate-input.invalid {
+.invalid {
     border: 2px solid #b91c1c;
 }
 
@@ -75,6 +81,7 @@ label {
     color: inherit;
     text-decoration: none;
 }
+
 #main-photo {
     width: 100%;
     max-width: 500px;
@@ -82,21 +89,30 @@ label {
     object-fit: cover;
     border-radius: 8px;
 }
+
 #thumb-list {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     margin-top: 12px;
 }
+
 .thumb {
     padding: 0;
     border: 3px solid #ccc;
     background: none;
     cursor: pointer;
 }
-.thumb.active { border-color: #15803d; 
+
+.thumb.active {
+    border-color: #15803d;
 }
-.thumb img { display: block; width: 72px; height: 54px; object-fit: cover; 
+
+.thumb img {
+    display: block;
+    width: 72px;
+    height: 54px;
+    object-fit: cover;
 }
 
 .back-link {
@@ -136,4 +152,64 @@ label {
     margin: 10px 0 0;
     font-weight: bold;
     overflow-wrap: break-word;
+}
+
+.inquiry-card {
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.confirmation-text {
+    color: #15803d;
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+}
+
+textarea {
+    width: 100%;
+    max-width: 400px;
+    padding: 8px 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    margin-bottom: 12px;
+}
+
+#listing-photos {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.listing-card {
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.inquiries-card {
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.inquiry-item {
+    border-bottom: 1px solid #eee;
+    padding: 8px 0;
+}
+
+.inquiry-item:last-child {
+    border-bottom: none;
+}
+
+.inquiry-item h3 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+}
+
+.inquiry-item p {
+    margin: 0;
+    font-size: 0.9rem;
 }

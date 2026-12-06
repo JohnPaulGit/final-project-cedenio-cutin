@@ -104,6 +104,27 @@ const tools = [
     streetAddress: "Purok 2, Tankulan",
   },
 ];
+// Reads a saved list from localStorage, or an empty list if nothing is saved yet.
+function loadList(key) {
+  const saved = localStorage.getItem(key);
+  if (saved === null) {
+    return [];
+  }
+  return JSON.parse(saved);
+}
+
+// Saves a list to localStorage as text.
+function saveList(key, list) {
+  localStorage.setItem(key, JSON.stringify(list));
+}
+
+// Tools added through the Lend page, combined with the 9 built-in tools above.
+const lentTools = loadList("lentTools");
+const allTools = tools.concat(lentTools);
+
+// Every rental inquiry submitted so far.
+const rentalInquiries = loadList("rentalInquiries");
+
 const toolGrid = document.getElementById("tool-grid");
 const searchInput = document.getElementById("search-input");
 const rateInput = document.getElementById("rate-input");
@@ -123,7 +144,7 @@ function showTools() {
   rateError.hidden = !invalidRate;
   rateInput.classList.toggle("invalid", invalidRate);
   let cards = "";
-  for (const tool of tools) {
+  for (const tool of allTools) {
     const inCategory =
       activeCategory === "All" || tool.category === activeCategory;
     const hasKeyword = tool.name.toLowerCase().includes(keyword);
@@ -148,6 +169,7 @@ if (toolGrid) {
 
 const mainPhoto = document.getElementById("main-photo");
 const thumbList = document.getElementById("thumb-list");
+let currentTool = null;
 
 function selectPhoto(photoSrc, clickedBtn) {
   mainPhoto.src = photoSrc;
@@ -161,8 +183,8 @@ function selectPhoto(photoSrc, clickedBtn) {
 function showToolDetail() {
   const id = Number(new URLSearchParams(window.location.search).get("id"));
   const toolInfo = document.getElementById("tool-info");
-  let currentTool = null;
-  for (const tool of tools) {
+  currentTool = null;
+  for (const tool of allTools) {
     if (tool.id === id) currentTool = tool;
   }
   if (currentTool === null) {
@@ -206,4 +228,134 @@ function showToolDetail() {
   }
   thumbList.innerHTML = thumbs;
 }
+
+
+const inquiryDate = document.getElementById("inquiry-date");
+const inquiryDescription = document.getElementById("inquiry-description");
+const inquiryConfirmation = document.getElementById("inquiry-confirmation");
+
+function submitInquiry() {
+  const date = inquiryDate.value.trim();
+  const description = inquiryDescription.value.trim();
+
+  inquiryDate.classList.toggle("invalid", date === "");
+  inquiryDescription.classList.toggle("invalid", description === "");
+
+  if (date === "" || description === "") {
+    inquiryConfirmation.hidden = true;
+    return;
+  }
+
+  rentalInquiries.push({ tool: currentTool.name, date: date, description: description });
+  saveList("rentalInquiries", rentalInquiries);
+
+  inquiryDate.value = "";
+  inquiryDescription.value = "";
+
+  inquiryConfirmation.textContent = `Request sent for ${currentTool.name} on ${date}.`;
+  inquiryConfirmation.hidden = false;
+}
+
 if (mainPhoto) showToolDetail();
+
+
+const listingName = document.getElementById("listing-name");
+const listingCategory = document.getElementById("listing-category");
+const listingRate = document.getElementById("listing-rate");
+const listingRateError = document.getElementById("listing-rate-error");
+const listingMunicipality = document.getElementById("listing-municipality");
+const listingCondition = document.getElementById("listing-condition");
+const listingPhotos = document.getElementById("listing-photos");
+const listingConfirmation = document.getElementById("listing-confirmation");
+
+// Reads every picked file into a data URL (text that works as an <img src>), then runs onAllDone with the finished list.
+function readPhotos(files, onAllDone) {
+  const dataUrls = [];
+  if (files.length === 0) {
+    onAllDone(dataUrls);
+    return;
+  }
+  let doneCount = 0;
+  for (let i = 0; i < files.length; i++) {
+    const reader = new FileReader();
+    reader.onload = function () {
+      dataUrls[i] = reader.result;
+      doneCount = doneCount + 1;
+      if (doneCount === files.length) {
+        onAllDone(dataUrls);
+      }
+    };
+    reader.readAsDataURL(files[i]);
+  }
+}
+
+function submitListing() {
+  const name = listingName.value.trim();
+  const category = listingCategory.value;
+  const rateText = listingRate.value.trim();
+  const municipality = listingMunicipality.value;
+
+  const rateNum = Number(rateText);
+  const rateBlank = rateText === "";
+  const rateNonPositive = !rateBlank && rateNum <= 0;
+
+  listingName.classList.toggle("invalid", name === "");
+  listingCategory.classList.toggle("invalid", category === "");
+  listingRate.classList.toggle("invalid", rateBlank || rateNonPositive);
+  listingMunicipality.classList.toggle("invalid", municipality === "");
+  listingRateError.hidden = !rateNonPositive;
+
+  if (name === "" || category === "" || rateBlank || rateNonPositive || municipality === "") {
+    listingConfirmation.hidden = true;
+    return;
+  }
+
+  readPhotos(listingPhotos.files, function (photoUrls) {
+    const newTool = {
+      id: Date.now(),
+      name: name,
+      category: category,
+      dailyRate: rateNum,
+      photos: photoUrls.length > 0 ? photoUrls : ["images/placeholder.svg"],
+      condition: listingCondition.value.trim(),
+      municipality: municipality,
+      streetAddress: "",
+    };
+
+    lentTools.push(newTool);
+    saveList("lentTools", lentTools);
+
+    listingName.value = "";
+    listingCategory.value = "";
+    listingRate.value = "";
+    listingMunicipality.value = "";
+    listingCondition.value = "";
+    listingPhotos.value = "";
+
+    listingConfirmation.textContent = `${name} was added to the catalog.`;
+    listingConfirmation.hidden = false;
+  });
+}
+
+const inquiriesList = document.getElementById("inquiries-list");
+
+function showInquiries() {
+  if (rentalInquiries.length === 0) {
+    inquiriesList.innerHTML = "<p>No rental inquiries yet.</p>";
+    return;
+  }
+  let items = "";
+  for (const inquiry of rentalInquiries) {
+    items += `
+      <article class="inquiry-item">
+        <h3>${inquiry.tool}</h3>
+        <p>${inquiry.date}</p>
+        <p>${inquiry.description}</p>
+      </article>`;
+  }
+  inquiriesList.innerHTML = items;
+}
+
+if (inquiriesList) {
+  showInquiries();
+}
