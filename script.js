@@ -1,8 +1,24 @@
-const threePhotos = [
-  "images/placeholder.svg",
-  "images/placeholder-2.svg",
-  "images/placeholder-3.svg",
-];
+const pageAssetPrefix = window.location.pathname.includes("/pages/")
+  ? "../"
+  : "";
+
+function resolveAssetPath(path) {
+  if (/^(data:|blob:|https?:|\/)/i.test(path)) return path;
+  return `${pageAssetPrefix}${path}`;
+}
+
+const categoryImages = {
+  Tillers: "images/tiller.jpg",
+  "Water Pumps": "images/water-pump-irrigation.jpg",
+  Generators: "images/portable-generator.jpg",
+  Sprayers: "images/backpack-sprayer.jpg",
+};
+const categoryPhotoSets = {
+  Tillers: [categoryImages.Tillers, "images/power-tiller-field.jpg"],
+  "Water Pumps": [categoryImages["Water Pumps"]],
+  Generators: [categoryImages.Generators],
+  Sprayers: [categoryImages.Sprayers],
+};
 
 const pickupLocations = {
   "Manolo Fortich, Bukidnon": { lat: 8.3672, lng: 124.8644 },
@@ -17,7 +33,7 @@ const tools = [
     name: "Rotary Tiller",
     category: "Tillers",
     dailyRate: 700,
-    photos: threePhotos,
+    photos: ["images/tiller.jpg"],
     condition:
       "Good working condition. Blades sharpened last month; starts easily.",
     municipality: "Manolo Fortich, Bukidnon",
@@ -28,7 +44,7 @@ const tools = [
     name: "Mini Power Tiller",
     category: "Tillers",
     dailyRate: 450,
-    photos: threePhotos,
+    photos: ["images/power-tiller-field.jpg"],
     condition: "",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "Purok 2, Tankulan",
@@ -38,7 +54,7 @@ const tools = [
     name: "Large Power Tiller",
     category: "Tillers",
     dailyRate: 1200,
-    photos: threePhotos,
+    photos: ["images/tiller-farm.jpg", "images/tiller-second-view.jpg"],
     condition: "",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "Purok 2, Tankulan",
@@ -48,7 +64,7 @@ const tools = [
     name: "Gasoline Water Pump",
     category: "Water Pumps",
     dailyRate: 350,
-    photos: threePhotos,
+    photos: categoryPhotoSets["Water Pumps"],
     condition: "",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "Purok 2, Tankulan",
@@ -58,7 +74,7 @@ const tools = [
     name: "Diesel Water Pump",
     category: "Water Pumps",
     dailyRate: 500,
-    photos: threePhotos,
+    photos: ["images/water-pump-engine.jpg"],
     condition: "",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "Purok 2, Tankulan",
@@ -68,7 +84,7 @@ const tools = [
     name: "Submersible Water Pump",
     category: "Water Pumps",
     dailyRate: 650,
-    photos: threePhotos,
+    photos: ["images/submersible-pump.jpg"],
     condition: "",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "Purok 2, Tankulan",
@@ -78,7 +94,7 @@ const tools = [
     name: "Portable Generator",
     category: "Generators",
     dailyRate: 800,
-    photos: threePhotos,
+    photos: categoryPhotoSets.Generators,
     condition: "",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "Purok 2, Tankulan",
@@ -88,7 +104,7 @@ const tools = [
     name: "Compact Generator",
     category: "Generators",
     dailyRate: 400,
-    photos: threePhotos,
+    photos: ["images/compact-generator.jpg"],
     condition: "",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "Purok 2, Tankulan",
@@ -98,10 +114,20 @@ const tools = [
     name: "Diesel Generator",
     category: "Generators",
     dailyRate: 1500,
-    photos: ["images/placeholder.svg"],
+    photos: ["images/diesel-generator.jpg"],
     condition: "",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "Purok 2, Tankulan",
+  },
+  {
+    id: 10,
+    name: "Backpack Power Sprayer",
+    category: "Sprayers",
+    dailyRate: 250,
+    photos: categoryPhotoSets.Sprayers,
+    condition: "Clean tank and working pump; straps are in good condition.",
+    municipality: "Manolo Fortich, Bukidnon",
+    streetAddress: "",
   },
 ];
 // Reads a saved list from localStorage, or an empty list if nothing is saved yet.
@@ -118,7 +144,20 @@ function saveList(key, list) {
   localStorage.setItem(key, JSON.stringify(list));
 }
 
-// Tools added through the Lend page, combined with the 9 built-in tools above.
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, function (character) {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+    return entities[character];
+  });
+}
+
+// Tools added through the Lend page, combined with the sample tools above.
 const lentTools = loadList("lentTools");
 const allTools = tools.concat(lentTools);
 
@@ -129,7 +168,13 @@ const toolGrid = document.getElementById("tool-grid");
 const searchInput = document.getElementById("search-input");
 const rateInput = document.getElementById("rate-input");
 const rateError = document.getElementById("rate-error");
-let activeCategory = "All";
+const categoryButtons = document.querySelectorAll(".category-filter button");
+const requestedCategory = new URLSearchParams(window.location.search).get("category");
+let activeCategory = Array.from(categoryButtons).some(function (button) {
+  return button.dataset.category === requestedCategory;
+})
+  ? requestedCategory
+  : "All";
 
 function selectCategory(category) {
   activeCategory = category;
@@ -140,9 +185,15 @@ function showTools() {
   const keyword = searchInput.value.toLowerCase().trim();
   const rateText = rateInput.value.trim();
   const maxRate = Number(rateText);
-  const invalidRate = rateText !== "" && maxRate <= 0;
+  const invalidRate =
+    rateText !== "" && (!Number.isFinite(maxRate) || maxRate <= 0);
   rateError.hidden = !invalidRate;
   rateInput.classList.toggle("invalid", invalidRate);
+  for (const button of categoryButtons) {
+    const isActive = button.dataset.category === activeCategory;
+    button.classList.toggle("active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  }
   let cards = "";
   for (const tool of allTools) {
     const inCategory =
@@ -152,15 +203,15 @@ function showTools() {
       rateText === "" || invalidRate || tool.dailyRate <= maxRate;
     if (inCategory && hasKeyword && withinBudget) {
       cards += `<article class="tool-card">
-            <a class="card-link" href="detail.html?id=${tool.id}">
-            <img src="${tool.photos[0]}" alt="${tool.name}">
-            <h2>${tool.name}</h2>
+            <a class="card-link" href="pages/detail.html?id=${encodeURIComponent(tool.id)}">
+            <img src="${escapeHtml(resolveAssetPath(tool.photos[0]))}" alt="${escapeHtml(tool.name)}">
+            <h2>${escapeHtml(tool.name)}</h2>
             <p>₱${tool.dailyRate} / day</p>
             </a>
             </article>`;
     }
   }
-  if (cards === "") cards = "<p>No equipment found</p>";
+  if (cards === "") cards = '<p class="empty-state">No equipment found</p>';
   toolGrid.innerHTML = cards;
 }
 if (toolGrid) {
@@ -193,6 +244,7 @@ function showToolDetail() {
     toolInfo.hidden = true;
     return;
   }
+  document.title = `${currentTool.name} | AniLend`;
   document.getElementById("tool-name").textContent = currentTool.name;
   document.getElementById("tool-category").textContent = currentTool.category;
   document.getElementById("tool-rate").textContent =
@@ -201,6 +253,9 @@ function showToolDetail() {
   const notes = (currentTool.condition || "").trim();
   document.getElementById("tool-condition").textContent =
     notes === "" ? "No condition notes provided" : notes;
+  const description = (currentTool.description || "").trim();
+  document.getElementById("tool-description").textContent =
+    description === "" ? "No tool description provided" : description;
   const municipality = (currentTool.municipality || "Bukidnon").trim();
   const street = (currentTool.streetAddress || "").trim();
   document.getElementById("tool-pickup").textContent =
@@ -215,44 +270,158 @@ function showToolDetail() {
   const pickupMap = document.getElementById("pickup-map");
   pickupMap.src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${coords.lat},${coords.lng}`;
   pickupMap.title = `Pickup location map for ${municipality}`;
-  mainPhoto.src = currentTool.photos[0];
+  mainPhoto.src = resolveAssetPath(currentTool.photos[0]);
   mainPhoto.alt = currentTool.name;
-  if (currentTool.photos.length <= 1) return;
-  let thumbs = "";
+  thumbList.innerHTML = "";
+  thumbList.hidden = true;
+  if (!Array.isArray(currentTool.photos) || currentTool.photos.length <= 1) {
+    return;
+  }
+  thumbList.hidden = false;
   for (let i = 0; i < currentTool.photos.length; i++) {
     const src = currentTool.photos[i];
-    const active = i === 0 ? " active" : "";
-    thumbs += `<button type="button" class="thumb${active}" aria-pressed="${i === 0}" onclick="selectPhoto('${src}', this)">
-        <img src="${src}" alt="${currentTool.name} view ${i + 1}">
-        </button>`;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `thumb${i === 0 ? " active" : ""}`;
+    button.setAttribute("aria-pressed", String(i === 0));
+    button.setAttribute("aria-label", `${currentTool.name}, photo ${i + 1}`);
+    const image = document.createElement("img");
+    image.src = resolveAssetPath(src);
+    image.alt = `${currentTool.name} view ${i + 1}`;
+    button.appendChild(image);
+    button.addEventListener("click", function () {
+      selectPhoto(resolveAssetPath(src), button);
+    });
+    thumbList.appendChild(button);
   }
-  thumbList.innerHTML = thumbs;
 }
 
 
-const inquiryDate = document.getElementById("inquiry-date");
+const inquiryStartDate = document.getElementById("inquiry-start-date");
+const inquiryEndDate = document.getElementById("inquiry-end-date");
 const inquiryDescription = document.getElementById("inquiry-description");
 const inquiryConfirmation = document.getElementById("inquiry-confirmation");
+const inquiryStartDateError = document.getElementById(
+  "inquiry-start-date-error",
+);
+const inquiryEndDateError = document.getElementById("inquiry-end-date-error");
+const rentalEstimate = document.getElementById("rental-estimate");
+
+function getLocalDateString(date) {
+  const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  return localDate.toISOString().slice(0, 10);
+}
+
+function getRentalDays(startDate, endDate) {
+  const startTime = Date.parse(`${startDate}T00:00:00Z`);
+  const endTime = Date.parse(`${endDate}T00:00:00Z`);
+  if (
+    !Number.isFinite(startTime) ||
+    !Number.isFinite(endTime) ||
+    endTime < startTime
+  ) {
+    return 0;
+  }
+  return Math.floor((endTime - startTime) / 86400000) + 1;
+}
+
+if (inquiryStartDate && inquiryEndDate) {
+  const today = getLocalDateString(new Date());
+  inquiryStartDate.min = today;
+  inquiryEndDate.min = today;
+
+  inquiryStartDate.addEventListener("input", function () {
+    inquiryEndDate.min = inquiryStartDate.value || today;
+    inquiryStartDate.classList.remove("invalid");
+    inquiryStartDateError.hidden = true;
+    updateRentalEstimate();
+  });
+  inquiryEndDate.addEventListener("input", function () {
+    inquiryEndDate.classList.remove("invalid");
+    inquiryEndDateError.hidden = true;
+    updateRentalEstimate();
+  });
+}
+
+function updateRentalEstimate() {
+  if (!rentalEstimate || !currentTool) return;
+  const startDate = inquiryStartDate.value;
+  const endDate = inquiryEndDate.value;
+  const rentalDays = getRentalDays(startDate, endDate);
+  if (rentalDays === 0) {
+    rentalEstimate.textContent =
+      "Choose a valid rental start and end date to see the estimate.";
+    return;
+  }
+  const estimatedTotal = rentalDays * currentTool.dailyRate;
+  rentalEstimate.textContent =
+    `${rentalDays} day${rentalDays === 1 ? "" : "s"} × ` +
+    `₱${currentTool.dailyRate.toLocaleString("en-PH")} per day = ` +
+    `₱${estimatedTotal.toLocaleString("en-PH")} estimated total. ` +
+    "Payment is not handled on AniLend.";
+}
 
 function submitInquiry() {
-  const date = inquiryDate.value.trim();
+  if (!currentTool) return;
+  const startDate = inquiryStartDate.value;
+  const endDate = inquiryEndDate.value;
   const description = inquiryDescription.value.trim();
 
-  inquiryDate.classList.toggle("invalid", date === "");
+  const today = getLocalDateString(new Date());
+  const startDateIsInvalid = startDate === "" || startDate < today;
+  const endDateIsInvalid =
+    endDate === "" || startDate === "" || endDate < startDate;
+  inquiryStartDate.classList.toggle("invalid", startDateIsInvalid);
+  inquiryEndDate.classList.toggle("invalid", endDateIsInvalid);
   inquiryDescription.classList.toggle("invalid", description === "");
+  inquiryStartDateError.hidden = !startDateIsInvalid;
+  inquiryEndDateError.hidden = !endDateIsInvalid;
 
-  if (date === "" || description === "") {
+  if (startDateIsInvalid || endDateIsInvalid || description === "") {
     inquiryConfirmation.hidden = true;
     return;
   }
 
-  rentalInquiries.push({ tool: currentTool.name, date: date, description: description });
-  saveList("rentalInquiries", rentalInquiries);
+  const durationDays = getRentalDays(startDate, endDate);
+  const estimatedTotal = durationDays * currentTool.dailyRate;
+  const inquiry = {
+    tool: currentTool.name,
+    toolId: currentTool.id,
+    startDate: startDate,
+    endDate: endDate,
+    durationDays: durationDays,
+    dailyRate: currentTool.dailyRate,
+    estimatedTotal: estimatedTotal,
+    description: description,
+    status: "pending",
+  };
+  try {
+    saveList("rentalInquiries", rentalInquiries.concat(inquiry));
+  } catch (error) {
+    inquiryConfirmation.textContent =
+      "Could not save the request in this browser. Check available storage and try again.";
+    inquiryConfirmation.classList.add("error-text");
+    inquiryConfirmation.hidden = false;
+    return;
+  }
+  rentalInquiries.push(inquiry);
 
-  inquiryDate.value = "";
+  inquiryStartDate.value = "";
+  inquiryEndDate.value = "";
+  inquiryEndDate.min = inquiryStartDate.min;
   inquiryDescription.value = "";
+  inquiryStartDateError.hidden = true;
+  inquiryEndDateError.hidden = true;
+  inquiryStartDate.classList.remove("invalid");
+  inquiryEndDate.classList.remove("invalid");
+  inquiryDescription.classList.remove("invalid");
+  updateRentalEstimate();
 
-  inquiryConfirmation.textContent = `Request sent for ${currentTool.name} on ${date}.`;
+  inquiryConfirmation.textContent =
+    `Request saved in this browser for ${currentTool.name}, ` +
+    `${startDate} to ${endDate} (${durationDays} days). Estimated total: ` +
+    `₱${estimatedTotal.toLocaleString("en-PH")}.`;
+  inquiryConfirmation.classList.remove("error-text");
   inquiryConfirmation.hidden = false;
 }
 
@@ -265,11 +434,72 @@ const listingRate = document.getElementById("listing-rate");
 const listingRateError = document.getElementById("listing-rate-error");
 const listingMunicipality = document.getElementById("listing-municipality");
 const listingCondition = document.getElementById("listing-condition");
+const listingDescription = document.getElementById("listing-description");
 const listingPhotos = document.getElementById("listing-photos");
 const listingConfirmation = document.getElementById("listing-confirmation");
+const listingPhotosError = document.getElementById("listing-photos-error");
+const listingPhotoPreview = document.getElementById("listing-photo-preview");
+const listingPhotoSlotLabels = [
+  "Cover photo",
+  "Photo 2",
+  "Photo 3",
+  "Photo 4",
+  "Photo 5",
+];
 
-// Reads every picked file into a data URL (text that works as an <img src>), then runs onAllDone with the finished list.
-function readPhotos(files, onAllDone) {
+function renderListingPhotoSlots(files) {
+  listingPhotoPreview.replaceChildren();
+  for (let i = 0; i < listingPhotoSlotLabels.length; i++) {
+    const slot = document.createElement("div");
+    slot.className = `listing-photo-slot${i === 0 ? " listing-photo-cover" : ""}`;
+    if (files[i]) {
+      const image = document.createElement("img");
+      const objectUrl = URL.createObjectURL(files[i]);
+      image.src = objectUrl;
+      image.alt = `Preview of ${files[i].name}`;
+      image.addEventListener(
+        "load",
+        function () {
+          URL.revokeObjectURL(objectUrl);
+        },
+        { once: true },
+      );
+      image.addEventListener(
+        "error",
+        function () {
+          URL.revokeObjectURL(objectUrl);
+        },
+        { once: true },
+      );
+      slot.appendChild(image);
+    } else {
+      const label = document.createElement("span");
+      label.textContent = listingPhotoSlotLabels[i];
+      slot.appendChild(label);
+    }
+    listingPhotoPreview.appendChild(slot);
+  }
+}
+
+function getListingPhotoError(files) {
+  const selectedSize = files.reduce(function (total, file) {
+    return total + file.size;
+  }, 0);
+  if (files.length > 5) return "Choose no more than 5 photos.";
+  if (selectedSize > 3 * 1024 * 1024) {
+    return "Keep the combined photo size at or below 3 MB.";
+  }
+  if (
+    files.some(function (file) {
+      return !file.type.startsWith("image/");
+    })
+  ) {
+    return "Choose image files only.";
+  }
+  return "";
+}
+
+function readPhotos(files, onAllDone, onError) {
   const dataUrls = [];
   if (files.length === 0) {
     onAllDone(dataUrls);
@@ -285,8 +515,21 @@ function readPhotos(files, onAllDone) {
         onAllDone(dataUrls);
       }
     };
+    reader.onerror = function () {
+      onError("A photo could not be read. Please choose the image again.");
+    };
     reader.readAsDataURL(files[i]);
   }
+}
+
+function previewListingPhotos() {
+  const files = Array.from(listingPhotos.files);
+  const photoError = getListingPhotoError(files);
+  const invalidFiles = photoError !== "";
+  listingPhotos.classList.toggle("invalid", invalidFiles);
+  listingPhotosError.textContent = photoError;
+  listingPhotosError.hidden = !invalidFiles;
+  renderListingPhotoSlots(invalidFiles ? [] : files);
 }
 
 function submitListing() {
@@ -297,65 +540,248 @@ function submitListing() {
 
   const rateNum = Number(rateText);
   const rateBlank = rateText === "";
-  const rateNonPositive = !rateBlank && rateNum <= 0;
+  const rateNonPositive =
+    !rateBlank && (!Number.isFinite(rateNum) || rateNum <= 0);
+  const photoError = getListingPhotoError(Array.from(listingPhotos.files));
+  const photosInvalid = photoError !== "";
 
   listingName.classList.toggle("invalid", name === "");
   listingCategory.classList.toggle("invalid", category === "");
   listingRate.classList.toggle("invalid", rateBlank || rateNonPositive);
   listingMunicipality.classList.toggle("invalid", municipality === "");
   listingRateError.hidden = !rateNonPositive;
+  listingPhotos.classList.toggle("invalid", photosInvalid);
+  listingPhotosError.textContent = photoError;
+  listingPhotosError.hidden = !photosInvalid;
 
-  if (name === "" || category === "" || rateBlank || rateNonPositive || municipality === "") {
+  if (
+    name === "" ||
+    category === "" ||
+    rateBlank ||
+    rateNonPositive ||
+    municipality === "" ||
+    photosInvalid
+  ) {
     listingConfirmation.hidden = true;
     return;
   }
 
-  readPhotos(listingPhotos.files, function (photoUrls) {
-    const newTool = {
-      id: Date.now(),
-      name: name,
-      category: category,
-      dailyRate: rateNum,
-      photos: photoUrls.length > 0 ? photoUrls : ["images/placeholder.svg"],
-      condition: listingCondition.value.trim(),
-      municipality: municipality,
-      streetAddress: "",
-    };
+  listingConfirmation.classList.remove("error-text");
+  readPhotos(
+    listingPhotos.files,
+    function (photoUrls) {
+      const newTool = {
+        id: Date.now(),
+        name: name,
+        category: category,
+        dailyRate: rateNum,
+        photos:
+          photoUrls.length > 0 ? photoUrls : categoryPhotoSets[category],
+        description: listingDescription.value.trim(),
+        condition: listingCondition.value.trim(),
+        municipality: municipality,
+        streetAddress: "",
+      };
 
-    lentTools.push(newTool);
-    saveList("lentTools", lentTools);
+      try {
+        saveList("lentTools", lentTools.concat(newTool));
+      } catch (error) {
+        listingConfirmation.textContent =
+          "Could not save this listing in the browser. Check available storage and try again.";
+        listingConfirmation.classList.add("error-text");
+        listingConfirmation.hidden = false;
+        return;
+      }
+      lentTools.push(newTool);
 
-    listingName.value = "";
-    listingCategory.value = "";
-    listingRate.value = "";
-    listingMunicipality.value = "";
-    listingCondition.value = "";
-    listingPhotos.value = "";
+      listingName.value = "";
+      listingCategory.value = "";
+      listingRate.value = "";
+      listingMunicipality.value = "";
+      listingDescription.value = "";
+      listingCondition.value = "";
+      listingPhotos.value = "";
+      previewListingPhotos();
 
-    listingConfirmation.textContent = `${name} was added to the catalog.`;
-    listingConfirmation.hidden = false;
+      listingConfirmation.textContent = `${name} was added to the catalog.`;
+      listingConfirmation.hidden = false;
+    },
+    function (message) {
+      listingConfirmation.textContent = message;
+      listingConfirmation.classList.add("error-text");
+      listingConfirmation.hidden = false;
+    },
+  );
+}
+
+if (listingPhotos) {
+  renderListingPhotoSlots([]);
+  listingPhotos.addEventListener("change", previewListingPhotos);
+}
+const listingForm = document.getElementById("listing-form");
+
+if (listingForm) {
+  listingForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    submitListing();
   });
+}
+if (listingForm) {
+  for (const field of [
+    listingName,
+    listingCategory,
+    listingRate,
+    listingMunicipality,
+  ]) {
+    field.addEventListener("input", function () {
+      field.classList.remove("invalid");
+      if (field === listingRate) listingRateError.hidden = true;
+    });
+    field.addEventListener("change", function () {
+      field.classList.remove("invalid");
+    });
+  }
 }
 
 const inquiriesList = document.getElementById("inquiries-list");
+const inquiriesHistoryList = document.getElementById("inquiries-history-list");
+const inquiriesMessage = document.getElementById("inquiries-message");
+
+function getInquiryStatus(inquiry) {
+  const allowedStatuses = ["pending", "accepted", "declined", "completed"];
+  return allowedStatuses.includes(inquiry.status) ? inquiry.status : "pending";
+}
+
+function formatInquiryDate(date) {
+  if (!date) return "Date not provided";
+  const parsedDate = new Date(`${date}T00:00:00`);
+  return Number.isNaN(parsedDate.getTime())
+    ? date
+    : parsedDate.toLocaleDateString();
+}
+
+function renderInquiry(inquiry, index) {
+  const status = getInquiryStatus(inquiry);
+  const startDate = inquiry.startDate || inquiry.date || "";
+  const endDate = inquiry.endDate || inquiry.date || startDate;
+  const durationDays =
+    Number.isInteger(inquiry.durationDays) && inquiry.durationDays > 0
+      ? inquiry.durationDays
+      : getRentalDays(startDate, endDate);
+  const dateRange =
+    startDate === endDate
+      ? formatInquiryDate(startDate)
+      : `${formatInquiryDate(startDate)} to ${formatInquiryDate(endDate)}`;
+  const estimate = Number.isFinite(inquiry.estimatedTotal)
+    ? `<p>Estimated total: ₱${inquiry.estimatedTotal.toLocaleString("en-PH")}</p>`
+    : "";
+  const statusLabels = {
+    pending: "Pending",
+    accepted: "Accepted",
+    declined: "Declined",
+    completed: "Returned",
+  };
+  let actions = "";
+  if (status === "pending") {
+    actions = `
+      <div class="inquiry-actions">
+        <button type="button" data-inquiry-index="${index}" data-inquiry-status="accepted">Accept</button>
+        <button type="button" class="secondary-button"
+          data-inquiry-index="${index}" data-inquiry-status="declined">Decline</button>
+      </div>`;
+  } else if (status === "accepted") {
+    actions = `
+      <div class="inquiry-actions">
+        <button type="button" data-inquiry-index="${index}" data-inquiry-status="completed">Mark as returned</button>
+      </div>`;
+  }
+
+  return `
+    <article class="inquiry-item">
+      <div class="inquiry-heading">
+        <h4>${escapeHtml(inquiry.tool || "Tool request")}</h4>
+        <span class="inquiry-status status-${status}">${statusLabels[status]}</span>
+      </div>
+      <p>Requested for ${escapeHtml(dateRange)} (${durationDays} day${durationDays === 1 ? "" : "s"})</p>
+      ${estimate}
+      <p>${escapeHtml(inquiry.description || "No request details provided.")}</p>
+      ${actions}
+    </article>`;
+}
 
 function showInquiries() {
+  const activeItems = [];
+  const historyItems = [];
+  for (let i = 0; i < rentalInquiries.length; i++) {
+    const status = getInquiryStatus(rentalInquiries[i]);
+    const item = renderInquiry(rentalInquiries[i], i);
+    if (status === "pending" || status === "accepted") {
+      activeItems.push(item);
+    } else {
+      historyItems.push(item);
+    }
+  }
+
   if (rentalInquiries.length === 0) {
     inquiriesList.innerHTML = "<p>No rental inquiries yet.</p>";
-    return;
+  } else {
+    inquiriesList.innerHTML =
+      activeItems.join("") || "<p>No active rental requests.</p>";
   }
-  let items = "";
-  for (const inquiry of rentalInquiries) {
-    items += `
-      <article class="inquiry-item">
-        <h3>${inquiry.tool}</h3>
-        <p>${inquiry.date}</p>
-        <p>${inquiry.description}</p>
-      </article>`;
-  }
-  inquiriesList.innerHTML = items;
+  inquiriesHistoryList.innerHTML =
+    historyItems.join("") || "<p>No declined or returned requests yet.</p>";
 }
 
 if (inquiriesList) {
   showInquiries();
+  inquiriesList.addEventListener("click", function (event) {
+    const button = event.target.closest("[data-inquiry-index]");
+    if (!button || !inquiriesList.contains(button)) return;
+    updateInquiryStatus(
+      Number(button.dataset.inquiryIndex),
+      button.dataset.inquiryStatus,
+    );
+  });
+}
+
+function updateInquiryStatus(index, newStatus) {
+  const inquiry = rentalInquiries[index];
+  if (!inquiry) return;
+  const currentStatus = getInquiryStatus(inquiry);
+  const allowedTransitions = {
+    pending: ["accepted", "declined"],
+    accepted: ["completed"],
+  };
+  if (
+    !allowedTransitions[currentStatus] ||
+    !allowedTransitions[currentStatus].includes(newStatus)
+  ) {
+    inquiriesMessage.textContent = "This request can no longer be updated.";
+    inquiriesMessage.classList.add("error-text");
+    inquiriesMessage.hidden = false;
+    return;
+  }
+
+  const updatedInquiries = rentalInquiries.slice();
+  updatedInquiries[index] = { ...inquiry, status: newStatus };
+  try {
+    saveList("rentalInquiries", updatedInquiries);
+  } catch (error) {
+    inquiriesMessage.textContent =
+      "Could not update this request in the browser. Check available storage and try again.";
+    inquiriesMessage.classList.add("error-text");
+    inquiriesMessage.hidden = false;
+    return;
+  }
+
+  rentalInquiries[index] = updatedInquiries[index];
+  showInquiries();
+  const statusMessages = {
+    accepted: "Request accepted.",
+    declined: "Request declined.",
+    completed: "Request marked as returned.",
+  };
+  inquiriesMessage.textContent = `${statusMessages[newStatus]} This local demo does not notify the borrower.`;
+  inquiriesMessage.classList.remove("error-text");
+  inquiriesMessage.hidden = false;
 }

@@ -42,74 +42,47 @@ EXAMPLE:
 Minimum of 5 meaningful AI logs.
 -->
 
-## Entry 1: 27/11/2026
+## Entry 1: 29/11/2026 — Homepage and catalog
+- **User story:** US1-US3: Browse and filter tools
+- **AI used:** Claude for the homepage outline; Gemini for the catalog loop.
+- **What I asked:** Help plan the homepage and add category, keyword, and price filters.
+- **What the AI suggested:** Separate the page header and main content. Gemini showed a simple loop that checks category and keyword before displaying a tool.
+- **What I did:** I moved the homepage sections into `<main>`, kept my catalog page named `app.html`, and used the loop I could explain instead of the callback-heavy version. I chose one maximum-price field, not separate minimum and maximum fields.
+- **How I tested it:** I checked category filtering, matching and non-matching searches, maximum-price results, empty results, invalid prices, and the 360px catalog layout.
+- **What I learned:** A loop checks tools one at a time, and an `if` decides whether to show each one.
 
-- **User story:** None (Homepage): structure of index.html
-- **What I asked:** A plan and code for the homepage structure: header, nav, hero, categories, and About Us.
-- **What the AI suggested:** Claude gave a 5-step plan: a `<header>` with the site name and a `<nav>` (Rent, Lend, About Us), and a `<main>` with a hero section, a category list, and an About Us section.
-- **What I changed or rejected, and why:** I used the nav links and text as given. My first version had the hero, categories, and About Us sections inside `<header>`, and `<header>` inside `<main>`. After Claude's review, I moved the sections into `<main>`, so `<header>` and `<main>` are separate blocks. Rent and Lend both open app.html until US8.
-- **How I tested it:** I opened index.html in a browser and checked that the page displays correctly and that the nav links work.
-- **What I learned:** `<header>` holds the site name and nav, and `<main>` holds the page content.
+## Entry 2: 04/12/2026 — Tool details and pickup
+- **User story:** US4-US6: View photos, condition, and pickup location
+- **AI used:** Claude, with Gemini's thumbnail and styling suggestions.
+- **What I asked:** Help build a tool detail page with photos, condition notes, and a pickup map.
+- **What the AI suggested:** Store photos with each tool, let thumbnails change the main image, show a message when condition notes are missing, and embed a map.
+- **What I did:** I kept the shared `script.js`, used a photo list for each tool, and kept the photo/condition information in the left column and pickup/request information in the right column. I also checked an invalid tool ID instead of letting it show the wrong tool.
+- **How I tested it:** I clicked thumbnails, checked the no-condition message and invalid-ID message, and viewed the page at desktop and 360px widths.
+- **What I learned:** A list can hold several photos for one tool, and clicking a thumbnail can change which photo is shown.
 
-## Entry 2: 29/11/2026
+## Entry 3: 07/12/2026 — Lend form and inquiries
+- **User story:** US7-US9: List tools and manage rental requests
+- **AI used:** Gemini and Claude.
+- **What I asked:** Help separate the Lend page from the catalog, accept tool listings, and show rental inquiries.
+- **What the AI suggested:** Use form fields for listing details and save listings and inquiries in browser storage so they can be used across the pages.
+- **What I did:** I kept tool photos optional, chose category and municipality dropdowns, and rejected accounts and online payment because they need services this front-end demo does not have.
+- **How I tested it:** I checked required listing fields, photo uploads and their order, a saved listing in the catalog, a rental inquiry on the Lend page, and the no-inquiries message.
+- **What I learned:** Browser storage keeps this demo's listings and inquiries in the same browser.
 
-- **User story:** US1: Filter farming tools by category
-- **What I asked:** A step-by-step plan for US1, then code in small pieces for app.html, styles.css, and script.js. I asked for a different version when I could not explain the first JavaScript.
-- **What the AI suggested:** Claude: a `tools` array, category buttons, and a filter using `filter`, `forEach`, and `addEventListener`, then a `for` loop with helper functions. Gemini: one `selectCategory` function with a `for...of` loop and an `if`, and CSS with a one-column grid (3 columns from 600px).
-- **What I changed or rejected, and why:** I rejected the `filter`/`forEach`/`addEventListener` version because I could not explain how callbacks work. I used Gemini's single function, which removed the helper functions and the separate no-results line. The first plan named the page `catalog.html`, but my App page is `app.html`, so I used `app.html`. I made `images/placeholder.svg` because I have no tool photos, and I kept the tools and rates as given.
-- **How I tested it:** AC1.1, AC1.2, and AC1.3 passed. I clicked Water Pumps and Sprayers and checked the 360px width in browser via inspect.
-- **What I learned:** A `for...of` loop with an `if` does the same job as `filter` and `forEach`, and I can explain each line.
+## Entry 4: 09/12/2026 — Scope and next changes
+- **User story:** US4, US7, US9: Tool photos, rental dates, and inquiry actions
+- **AI used:** Gemini and Claude for project-scope discussion.
+- **What I asked:** Whether real photos, a date range, and actions for rental inquiries fit the project, and whether payment and chat were necessary.
+- **What the AI suggested:** Keep payment and chat as future work; make the rental dates and inquiry status part of the current demo.
+- **What I did:** I chose distinct real photos for the sample tools, start and end dates with an estimated total, and Accept, Decline, and Mark as returned actions. I kept estimates local and did not add payment, chat, or notifications.
+- **How I tested it:** I checked that tool photos load, that dates count inclusively, and that each inquiry action changes the displayed status.
+- **What I learned:** Counting both the first and last rental date gives the number of days in the request.
 
-## Entry 3: 30/11/2026
-
-- **User story:** US2: Search farming tools by keyword
-- **What I asked:** A plan and code to add keyword search to app.html, styles.css, and script.js. I compared Claude's and Gemini's versions.
-- **What the AI suggested:** A label and search box with `oninput` in app.html, one `showTools()` function in script.js that checks category and keyword together, and a search box style with a 400px maximum width in styles.css.
-- **What I changed or rejected, and why:** I chose Gemini's shorter `showTools()`, which reads the search box directly, instead of Claude's `searchKeyword` variable and `searchTools()` function. I skipped the active-button highlight because no AC requires it. I kept the 400px maximum width so the box does not stretch across a laptop screen.
-- **How I tested it:** AC2.1 passed: "Tiller" showed only the 3 tillers. AC2.2 passed: "xyz" showed zero cards and "No equipment found". AC2.3 passed: clearing the box under Water Pumps brought back the 3 pumps. AC1.3 still passed at 360px.
-- **What I learned:** `&&` lets one loop check the category and the keyword together, and an empty search box matches every tool name.
-
-## Entry 4: 02/12/2026
-
-- **User story:** US3: Filter farming tools by maximum daily rental rate
-- **What I asked:** A plan and code for a maximum daily rate filter that rejects 0 and negative numbers, in app.html, script.js, and styles.css. I compared Claude's and Gemini's plans.
-- **What the AI suggested:** Claude: a number box with a hidden error line in app.html, and an empty box meaning no limit. Gemini: the budget check inside `showTools()` and the red error styles in script.js and styles.css.
-- **What I changed or rejected, and why:** I proposed two boxes (minimum and maximum), then kept one maximum box, because US3 and AC3.1 to AC3.3 say "maximum" and a minimum of ₱0 is already covered. I kept all filtering in the single `showTools()` loop instead of adding functions, and skipped the HTML `min` attribute so JavaScript shows the error. Claude's review found that `.error-text` was unused because the error line had no class, so I added `class="error-text"` to it.
-- **How I tested it:** AC3.1 passed: 500 showed the 4 tools at ₱500 or below. AC3.2 passed: 100 showed zero cards and "No equipment found". AC3.3 passed: 0 and -50 showed the error text and red border and did not filter. AC1.3 still passed at 360px.
-- **What I learned:** Reading the box value as text lets me tell an empty box from 0, and `classList.toggle` adds and removes the error style.
-
-## Entry 5: 04/12/2026
-
-- **User story:** US4: Click thumbnail images to update the main equipment photo
-- **What I asked:** A plan and code for a detail page where clicking a thumbnail changes the main photo, then a review and fix when clicking thumbnails did not update the photo. I compared Claude's plan with Gemini's.
-- **What the AI suggested:** Claude: extra placeholder photos, a `photos` list per tool, and card links to `detail.html?id=...`. Gemini: the detail page, the thumbnail buttons, and the thumbnail CSS.
-- **What I changed or rejected, and why:** I replaced `image` with `photos` so each tool's photos live in one place, and kept one `script.js` with `if` guards so `detail.html` does not error on catalog code. I used a plain `for...of` loop instead of `.find()` because I cannot explain callbacks yet. A wrong id showed the Rotary Tiller with no warning, so I made it show "Tool not found". I added `role="group"`, `aria-label`, and `aria-pressed` so screen readers know which thumbnail is selected.
-- **How I tested it:** I checked each result against the acceptance criteria of US4. AC4.1 passed: clicking a thumbnail changed the main photo. AC4.2 passed: the clicked thumbnail had the active border. AC4.3 passed: the Diesel Generator showed one photo and no thumbnails.
-- **What I learned:** `URLSearchParams` reads the tool id from the address, and `Number()` makes it match `tool.id`.
-
-## Entry 6: 04/12/2026
-
-- **User story:** US5: View a tool's condition description
-- **What I asked:** A plan and code to show each tool's category, daily rate, condition notes, and a back link on `detail.html`.
-- **What the AI suggested:** Add a `condition` field to each tool in `script.js`, add a `#tool-info` block and `.back-link` in `detail.html`, show `"No condition notes provided"` when `condition` is blank, and style the block in `styles.css`.
-- **What I changed or rejected, and why:** Removed an extra nested `<main>` tag in `detail.html` after review. Filled `condition` on Tool 1 and left `condition: ""` on Tools 2–9 to test the empty-notes fallback. Kept the JS and CSS as given after checking that `#tool-info` hides when a tool ID is invalid.
-- **How I tested it:** AC5.1 passed: Tool 1 showed name, category, rate (`₱700 / day`), and condition text. AC5.2 passed: tools with `condition: ""` showed `"No condition notes provided"`. AC5.3 passed: clicking `← Back to Catalog` returned to `app.html`.
-- **What I learned:** `.trim()` removes blank spaces before checking if text is empty, and hiding `#tool-info` hides all detail sections at once on an invalid ID.
-
-## Entry 7: 04/12/2026
-
-- **User story:** US6: View a tool's pickup location card with a map pin
-- **What I asked:** Step-by-step code to add a pickup location card with a map pin to `detail.html`, `script.js`, and `styles.css`.
-- **What the AI suggested:** A `pickupLocations` coordinate object and `municipality`/`streetAddress` fields in `script.js`, a `.pickup-card` section with an OpenStreetMap `<iframe>` inside `#tool-info` in `detail.html`, JS to build the embed URL and omit blank street addresses, and mobile CSS in `styles.css`.
-- **What I changed or rejected, and why:** Set all 9 tools to `"Manolo Fortich, Bukidnon"` instead of mixing four municipalities, and cleared `streetAddress` to test AC6.2. Updated AC6.1 wording in `acceptance-criteria.md`. Kept the `<iframe>` and CSS as given after checking that `.pickup-card` hides inside `#tool-info` on invalid IDs.
-- **How I tested it:** AC6.1 passed: each tool displayed the map with a pin at Manolo Fortich. AC6.2 passed: with `streetAddress` empty, `#tool-pickup` showed only `Manolo Fortich, Bukidnon` with no stray comma or error. AC6.3 passed: at 360px width in Inspect, the map and text fit without clipping. Also tested `detail.html?id=999`, which showed `"Tool not found"` and hid the card.
-- **What I learned:** OpenStreetMap's embed URL uses `lng,lat` for `bbox` and `lat,lng` for `marker`, and `width: 100%` keeps an `<iframe>` inside a 360px screen.
-
-## Entry 8: 07/12/2026
-
-- **User story:** US7, US8, US9: Equipment Rental (submit a rental inquiry, list an idle tool, view submitted inquiries)
-- **What I asked:** A plan to move the inquiry form to a tool's detail page with a fixed tool name, add a `lend.html` page for listing a tool with photo uploads, and show submitted inquiries there.
-- **What the AI suggested:** Gemini suggested moving the inquiry form to the detail page and splitting listing onto its own page. Claude built shared `localStorage` so tools and inquiries persist across all three pages, `<select>` dropdowns for category and municipality to avoid typos, and `FileReader` to read uploaded photos.
-- **What I changed or rejected, and why:** Rejected a login and online payment, since the project has no backend and nothing in the brief asks for them — the same browser already acts as both borrower and lender through `localStorage`. Kept one "Equipment Rental" heading instead of splitting it, since other class projects use three features. Shortened US7 and US8 since their field lists were already in the ACs.
-- **How I tested it:** AC7.1-AC9.3 all passed. I specifically checked that uploaded photos keep their picked order even when one finishes loading before another, and that a newly lent tool's photos, condition, and map pin all work through the same code built for US4-US6.
-- **What I learned:** `FileReader` finishes reading a file after the line that starts it, so code needing the result runs inside `reader.onload`; and `let i` in a loop gives each file read its own `i`, so results land in the right order even if the reads finish out of order.
+## Entry 5: 09/12/2026 — Final changes with Copilot
+- **User story:** US4, US6-US9: Photo gallery, rental flow, and project organization
+- **AI used:** Copilot SDK in VS Code.
+- **What I asked:** Make the user stories and criteria match, show more than one sample photo on a detail page, move the detail and Lend pages into a folder, and check the rental flow.
+- **What the AI suggested:** Keep each story identical in both documents, add a second credited photo to one sample tool, and update page paths after moving the files.
+- **What I did:** I asked for the story/criteria comparison, added a second tiller photo to the Large Power Tiller example, and moved `detail.html` and `lend.html` into `pages/`. I kept the rest of the pages at the project root.
+- **How I tested it:** I checked all nine story IDs and matching wording, opened the catalog and both pages, switched the second photo, submitted a sample listing, checked image loading, and ran `git diff --check`.
+- **What I learned:** When a file moves into a folder, its links to images, styles, scripts, and other pages need updated paths.

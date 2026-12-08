@@ -28,7 +28,7 @@ US3: As a small-scale farmer, I want to filter farming tools by maximum daily re
 
 ### Feature: Tool Details
 
-US4: As a small-scale farmer, I want to click thumbnail images to update the main equipment photo so that I can inspect the tool from different angles.
+US4: As a small-scale farmer, I want to view a distinct real photo for each sample tool and select thumbnails when more photos are available so that I can recognize equipment before renting.
 
 US5: As a small-scale farmer, I want to view a tool's condition description so that I can check its working state before renting.
 
@@ -36,8 +36,8 @@ US6: As a small-scale farmer, I want to view a tool's pickup location card with 
 
 ### Feature: Equipment Rental
 
-US7: As a small-scale farmer, I want to submit a rental inquiry from a tool's detail page so that I can request equipment from a local owner.
+US7: As a small-scale farmer, I want to request a tool for a date range and see an estimated total so that I can plan how long I need it and what it may cost.
 
-US8: As a small-scale farmer, I want to list an idle farming tool so that nearby farmers can request to borrow it.
+US8: As a small-scale farmer, I want to list an idle farming tool with photos, a description, and pickup details so that nearby farmers can review it and request to borrow it.
 
-US9: As a small-scale farmer, I want to view submitted rental inquiries so that I can check which borrowers requested my equipment.
+US9: As a tool owner, I want to manage submitted rental inquiries so that I can track requests through acceptance, decline, and return of the tool.
