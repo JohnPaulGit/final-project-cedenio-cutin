@@ -81,7 +81,7 @@ Minimum of 5 meaningful AI logs.
 ## Entry 5: 09/12/2026 — Final changes with Copilot
 - **User story:** US4, US6-US9: Photo gallery, rental flow, and project organization
 - **AI used:** Copilot SDK in VS Code.
-- **What I asked:** Make the user stories and criteria match, show more than one sample photo on a detail page, move the detail and Lend pages into a folder, and check the rental flow.
+- **What I asked:** Make the user stories and criteria match, show more than one sample photo on a detail page, move the detail and Lend pages into a folder, check the rental flow, and format the README to the project template.
 - **What the AI suggested:** Keep each story identical in both documents, add a second credited photo to one sample tool, and update page paths after moving the files.
 - **What I did:** I asked for the story/criteria comparison, added a second tiller photo to the Large Power Tiller example, and moved `detail.html` and `lend.html` into `pages/`. I kept the rest of the pages at the project root.
 - **How I tested it:** I checked all nine story IDs and matching wording, opened the catalog and both pages, switched the second photo, submitted a sample listing, checked image loading, and ran `git diff --check`.

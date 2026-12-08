@@ -1,43 +1,36 @@
 # AniLend
 
-AniLend is a small equipment-sharing demo for farmers in Bukidnon. Browse tools,
-check pickup details, request a rental, or list equipment you are not using.
+AniLend helps farmers in Bukidnon find and share farming equipment locally.
 
 ## Problem
 
-- Small-scale farmers may need equipment for short periods but cannot justify
-  buying every tool they use.
-- Farmers with idle equipment need a simple way to make it visible to nearby
-  borrowers.
+- Small-scale farmers in Bukidnon may need tools for short periods but cannot afford to buy every piece of equipment.
+- Farmers with idle equipment need a way to show nearby farmers what they can lend.
 
 ## Target Users
 
-- Small-scale farmers looking to rent equipment
-- Farmers who want to lend idle tools
+- Small-scale farmers in Bukidnon looking to rent equipment
+- Farmers in Bukidnon who have idle tools to lend
 
 ## Solution
 
-Farmers can browse and filter local equipment, view its condition and pickup
-location, and submit rental inquiries. Owners can add tools, photos,
-descriptions, rates, condition notes, and pickup municipalities.
+Farmers can browse and filter equipment, view tool details and pickup locations, and send rental requests. Owners can list tools with photos, rates, descriptions, condition notes, and pickup municipalities.
 
 ## Main Feature
 
-Connect farmers who need equipment with nearby farmers who have tools to lend.
+Help farmers find local tools to rent and let other farmers list equipment they can lend.
 
 ## Pages
 
-- Homepage: Introduction and category links.
-- Catalog (`app.html`): Search, category and rate filters for available tools.
-- Tool details (`pages/detail.html`): Equipment information, pickup map, and a
-  date-range rental request with an inclusive duration and cost estimate.
-- Lend (`pages/lend.html`): Add equipment with a five-photo gallery, description,
-  rate, and pickup municipality; accept or decline requests and mark accepted
-  rentals as returned.
+- Homepage (`index.html`): Introduces AniLend and links to equipment categories.
+- App page (`app.html`): Shows the catalog with search, category, and daily-rate filters.
+- Tool details (`pages/detail.html`): Shows tool photos, condition, pickup location, and a date-range rental request with an estimate.
+- Lend (`pages/lend.html`): Lets owners list a tool with photos and review rental requests.
 
 ## Team
 
-- Student project
+- John Paul E. Cedenio – Project lead and primary developer
+- Jhian Ryll Cutin – Project team member
 
 ## Live Link
 
