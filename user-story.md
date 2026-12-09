@@ -36,8 +36,8 @@ US6: As a small-scale farmer, I want to view a tool's pickup location card with 
 
 ### Feature: Equipment Rental
 
-US7: As a small-scale farmer, I want to request a tool for a date range and see an estimated total so that I can plan how long I need it and what it may cost.
+US7: As a small-scale farmer, I want to submit a rental inquiry for a date range and see an estimated total so that I can plan how long I need the tool and what it may cost.
 
-US8: As a small-scale farmer, I want to list an idle farming tool with photos, a description, and pickup details so that nearby farmers can review it and request to borrow it.
+US8: As a small-scale farmer, I want to add an idle tool with details and optional photos so it appears in the demo catalog.
 
-US9: As a tool owner, I want to manage submitted rental inquiries so that I can track requests through acceptance, decline, and return of the tool.
+US9: As a tool owner, I want to manage rental inquiries so that I can track requests through acceptance, decline, and return of the tool.
