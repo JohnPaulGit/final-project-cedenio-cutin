@@ -23,7 +23,8 @@ Farmers find and request equipment to rent, while also listing their own equipme
 - Homepage (`index.html`): Introduces AniLend and links to equipment categories.
 - App page (`app.html`): Shows the catalog with search, category, and daily-rate filters.
 - Tool details (`pages/detail.html`): Shows tool photos, condition, pickup location, and a date-range rental request with an estimate.
-- Lend (`pages/lend.html`): Lets owners list a tool with photos and review rental requests.
+- Lend (`pages/lend.html`): Lets owners add a tool with photos, details, and a pickup municipality.
+- Rental Inquiries (`pages/inquiries.html`): Lets owners review, accept, decline, and mark requests as returned.
 
 ## Team
 

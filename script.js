@@ -35,7 +35,11 @@ const tools = [
     name: "Rotary Tiller",
     category: "Tillers",
     dailyRate: 700,
-    photos: ["images/tiller.jpg"],
+    photos: [
+      "images/tiller.jpg",
+      "images/power-tiller-field.jpg",
+      "images/tiller-farm.jpg",
+    ],
     description:
       "A walk-behind rotary tiller for loosening and preparing soil in small plots and garden beds.",
     condition:
@@ -48,7 +52,7 @@ const tools = [
     name: "Mini Power Tiller",
     category: "Tillers",
     dailyRate: 450,
-    photos: ["images/power-tiller-field.jpg"],
+    photos: ["images/power-tiller-field.jpg", "images/tiller-farm.jpg"],
     description:
       "A compact power tiller suited to narrow plots and routine soil preparation.",
     condition:
@@ -74,7 +78,7 @@ const tools = [
     name: "Gasoline Water Pump",
     category: "Water Pumps",
     dailyRate: 350,
-    photos: categoryPhotoSets["Water Pumps"],
+    photos: ["images/water-pump-irrigation.jpg", "images/water-pump-engine.jpg"],
     description:
       "A gasoline-powered pump for moving water to small fields, gardens, or drainage areas.",
     condition:
@@ -87,7 +91,7 @@ const tools = [
     name: "Diesel Water Pump",
     category: "Water Pumps",
     dailyRate: 500,
-    photos: ["images/water-pump-engine.jpg"],
+    photos: ["images/water-pump-engine.jpg", "images/irrigation-pump-set.jpg"],
     description:
       "A diesel water pump for irrigation and transferring water over longer work periods.",
     condition:
@@ -100,7 +104,7 @@ const tools = [
     name: "Submersible Water Pump",
     category: "Water Pumps",
     dailyRate: 650,
-    photos: ["images/submersible-pump.jpg"],
+    photos: ["images/submersible-pump.jpg", "images/water-pump-irrigation.jpg"],
     description:
       "A submersible pump for drawing water from wells, tanks, or flooded areas.",
     condition:
@@ -113,7 +117,7 @@ const tools = [
     name: "Portable Generator",
     category: "Generators",
     dailyRate: 800,
-    photos: categoryPhotoSets.Generators,
+    photos: ["images/portable-generator.jpg", "images/gasoline-generators.jpg"],
     description:
       "A portable generator for temporary power at a farm, work site, or outdoor location.",
     condition:
@@ -126,7 +130,7 @@ const tools = [
     name: "Compact Generator",
     category: "Generators",
     dailyRate: 400,
-    photos: ["images/compact-generator.jpg"],
+    photos: ["images/compact-generator.jpg", "images/portable-generator.jpg"],
     description:
       "A compact generator for powering a few small tools or lights away from a mains supply.",
     condition:
@@ -139,7 +143,7 @@ const tools = [
     name: "Diesel Generator",
     category: "Generators",
     dailyRate: 1500,
-    photos: ["images/diesel-generator.jpg"],
+    photos: ["images/diesel-generator.jpg", "images/gasoline-generators.jpg"],
     description:
       "A diesel generator for supplying power to farm equipment during longer jobs.",
     condition:
@@ -152,7 +156,7 @@ const tools = [
     name: "Backpack Power Sprayer",
     category: "Sprayers",
     dailyRate: 250,
-    photos: categoryPhotoSets.Sprayers,
+    photos: ["images/backpack-sprayer.jpg", "images/knapsack-sprayer.jpg"],
     description:
       "A backpack sprayer for applying water or crop treatments across small fields and garden rows.",
     condition: "Clean tank and working pump; straps are in good condition.",
@@ -164,7 +168,7 @@ const tools = [
     name: "Compact Agricultural Tiller",
     category: "Tillers",
     dailyRate: 550,
-    photos: ["images/compact-tiller.jpg"],
+    photos: ["images/compact-tiller.jpg", "images/tiller.jpg"],
     description:
       "A compact agricultural tiller for turning soil and preparing planting beds.",
     condition:
@@ -177,7 +181,11 @@ const tools = [
     name: "Irrigation Pump Set",
     category: "Water Pumps",
     dailyRate: 750,
-    photos: ["images/irrigation-pump-set.jpg"],
+    photos: [
+      "images/irrigation-pump-set.jpg",
+      "images/water-pump-irrigation.jpg",
+      "images/water-pump-engine.jpg",
+    ],
     description:
       "An irrigation pump set for moving water from a source to crop rows or storage tanks.",
     condition:
@@ -190,7 +198,11 @@ const tools = [
     name: "Gasoline Generator Set",
     category: "Generators",
     dailyRate: 950,
-    photos: ["images/gasoline-generators.jpg"],
+    photos: [
+      "images/gasoline-generators.jpg",
+      "images/portable-generator.jpg",
+      "images/compact-generator.jpg",
+    ],
     description:
       "A gasoline generator set for temporary farm power and operating small electric equipment.",
     condition:
@@ -203,7 +215,7 @@ const tools = [
     name: "Knapsack Sprayer",
     category: "Sprayers",
     dailyRate: 300,
-    photos: ["images/knapsack-sprayer.jpg"],
+    photos: ["images/knapsack-sprayer.jpg", "images/backpack-sprayer.jpg"],
     description:
       "A manual knapsack sprayer for applying crop treatments to plants and garden rows.",
     condition:
@@ -564,13 +576,7 @@ function renderListingPhotoSlots(files) {
 }
 
 function getListingPhotoError(files) {
-  const selectedSize = files.reduce(function (total, file) {
-    return total + file.size;
-  }, 0);
   if (files.length > 5) return "Choose no more than 5 photos.";
-  if (selectedSize > 3 * 1024 * 1024) {
-    return "Keep the combined photo size at or below 3 MB.";
-  }
   if (
     files.some(function (file) {
       return !file.type.startsWith("image/");
@@ -581,27 +587,114 @@ function getListingPhotoError(files) {
   return "";
 }
 
+function compressPhoto(file, maxBytes) {
+  return new Promise(function (resolve, reject) {
+    const image = new Image();
+    const objectUrl = URL.createObjectURL(file);
+
+    image.onload = function () {
+      URL.revokeObjectURL(objectUrl);
+      if (!image.naturalWidth || !image.naturalHeight) {
+        reject(new Error("A photo could not be opened. Please choose it again."));
+        return;
+      }
+
+      const maxDimension = 1600;
+      const initialScale = Math.min(
+        1,
+        maxDimension / Math.max(image.naturalWidth, image.naturalHeight),
+      );
+      let width = Math.max(1, Math.round(image.naturalWidth * initialScale));
+      let height = Math.max(1, Math.round(image.naturalHeight * initialScale));
+      let quality = 0.82;
+      const canvas = document.createElement("canvas");
+
+      function encodePhoto() {
+        canvas.width = width;
+        canvas.height = height;
+        const context = canvas.getContext("2d");
+        if (!context) {
+          reject(new Error("Could not prepare a photo. Please try another image."));
+          return;
+        }
+        context.fillStyle = "#fff";
+        context.fillRect(0, 0, width, height);
+        context.drawImage(image, 0, 0, width, height);
+        canvas.toBlob(
+          function (blob) {
+            if (!blob) {
+              reject(new Error("Could not compress a photo. Please try another image."));
+              return;
+            }
+            if (blob.size <= maxBytes) {
+              resolve(blob);
+              return;
+            }
+            if (quality > 0.52) {
+              quality = Math.max(0.52, quality - 0.1);
+            } else if (Math.max(width, height) > 320) {
+              width = Math.max(1, Math.round(width * 0.8));
+              height = Math.max(1, Math.round(height * 0.8));
+              quality = 0.82;
+            } else {
+              reject(
+                new Error(
+                  "A photo could not be compressed enough. Please choose a smaller image.",
+                ),
+              );
+              return;
+            }
+            encodePhoto();
+          },
+          "image/jpeg",
+          quality,
+        );
+      }
+
+      encodePhoto();
+    };
+
+    image.onerror = function () {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error("A photo could not be opened. Please choose it again."));
+    };
+    image.src = objectUrl;
+  });
+}
+
 function readPhotos(files, onAllDone, onError) {
-  const dataUrls = [];
   if (files.length === 0) {
-    onAllDone(dataUrls);
+    onAllDone([]);
     return;
   }
-  let doneCount = 0;
-  for (let i = 0; i < files.length; i++) {
-    const reader = new FileReader();
-    reader.onload = function () {
-      dataUrls[i] = reader.result;
-      doneCount = doneCount + 1;
-      if (doneCount === files.length) {
-        onAllDone(dataUrls);
-      }
-    };
-    reader.onerror = function () {
-      onError("A photo could not be read. Please choose the image again.");
-    };
-    reader.readAsDataURL(files[i]);
-  }
+  const maxBytesPerPhoto = Math.floor((3 * 1024 * 1024) / files.length);
+  Promise.all(
+    Array.from(files).map(function (file) {
+      return compressPhoto(file, maxBytesPerPhoto);
+    }),
+  )
+    .then(function (compressedPhotos) {
+      return Promise.all(
+        compressedPhotos.map(function (photo) {
+          return new Promise(function (resolve, reject) {
+            const reader = new FileReader();
+            reader.onload = function () {
+              resolve(reader.result);
+            };
+            reader.onerror = function () {
+              reject(
+                new Error("A compressed photo could not be read. Please try again."),
+              );
+            };
+            reader.readAsDataURL(photo);
+          });
+        }),
+      );
+    })
+    .then(onAllDone)
+    .catch(function (error) {
+      onError(error.message);
+    });
 }
 
 function previewListingPhotos() {

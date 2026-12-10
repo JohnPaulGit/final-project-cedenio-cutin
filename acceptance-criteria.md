@@ -59,9 +59,9 @@ US7: As a small-scale farmer, I want to submit a rental inquiry for a date range
 US8: As a small-scale farmer, I want to add an idle tool with details and optional photos so it appears in the demo catalog.
 - AC8.1: Given I enter valid required listing details, when I submit, then the listing appears in this browser's catalog with its description and pickup location.
 - AC8.2: Given a required detail is missing or the rate is not positive, when I submit, then an error appears and the listing is not saved.
-- AC8.3: Given I add up to five photos within 3 MB, when I preview them, then they appear in order; exceeding either limit shows an error, and no-photo listings use a category photo.
+- AC8.3: Given I add up to five photos, when they are prepared for a listing, then they appear in order and are compressed to fit within 3 MB total; more than five photos or an unreadable image shows an error, and no-photo listings use a category photo.
 
 US9: As a tool owner, I want to manage rental inquiries so that I can track requests through acceptance, decline, and return of the tool.
-- AC9.1: Given I open the Lend page with requests, when I review them, then I see each tool, date range, and status; pending requests offer Accept/Decline and accepted requests offer Mark as returned.
-- AC9.2: Given no requests exist, when I open the Lend page, then I see "No rental inquiries yet."
+- AC9.1: Given I open the Rental Inquiries page with requests, when I review them, then I see each tool, date range, and status; pending requests offer Accept/Decline and accepted requests offer Mark as returned.
+- AC9.2: Given no requests exist, when I open the Rental Inquiries page, then I see "No rental inquiries yet."
 - AC9.3: Given I accept, decline, or mark a request returned, when saved, then accepted requests stay active, declined/returned requests move to history, and statuses persist after reload. A save error keeps the old status.

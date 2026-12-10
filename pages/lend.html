@@ -19,6 +19,8 @@
         <nav>
             <a href="../index.html">Home</a>
             <a href="../app.html">Catalog</a>
+            <a href="lend.html" aria-current="page">Lend</a>
+            <a href="inquiries.html">Rental Inquiries</a>
         </nav>
     </header>
 
@@ -34,7 +36,7 @@
               <div class="listing-form-layout">
                 <section class="listing-photo-column" aria-label="Tool photos">
                   <label for="listing-photos">Photos (optional, up to 5)</label>
-                  <p id="listing-photos-help" class="field-help">Choose up to 5 photos (3 MB total). If you skip photos, a real category photo is used.</p>
+                  <p id="listing-photos-help" class="field-help">Choose up to 5 photos. They are resized and compressed in this browser to fit 3 MB total. If you skip photos, a real category photo is used.</p>
                   <input type="file" id="listing-photos" accept="image/*" multiple aria-describedby="listing-photos-help listing-photos-error" />
                   <p id="listing-photos-error" class="error-text" role="alert" hidden></p>
                   <div id="listing-photo-preview" class="listing-photo-gallery" aria-label="Selected photo previews">
@@ -84,19 +86,6 @@
               <button type="submit">Add Listing</button>
               <p id="listing-confirmation" class="confirmation-text" role="status" hidden></p>
             </form>
-        </section>
-        <section class="inquiries-card">
-            <h2>Rental Inquiries</h2>
-            <p class="form-intro">Review incoming requests saved in this browser. Accept or decline pending requests, then mark accepted requests as returned when the tool is back. These demo actions do not notify the borrower.</p>
-            <p id="inquiries-message" class="confirmation-text" role="status" hidden></p>
-            <section class="inquiry-list-section" aria-label="Active rental requests">
-                <h3>Active requests</h3>
-            <div id="inquiries-list"></div>
-            </section>
-            <section class="inquiry-history-section" aria-label="Rental request history">
-                <h3>Request history</h3>
-                <div id="inquiries-history-list"></div>
-            </section>
         </section>
     </main>
     <script src="../script.js"></script>

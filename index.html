@@ -17,43 +17,99 @@
   <header>
     <a href="index.html" class="site-name">AniLend</a>
     <nav>
-      <a href="app.html">Rent</a>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="app.html">Catalog</a>
       <a href="pages/lend.html">Lend</a>
-      <a href="#about">About Us</a>
+      <a href="pages/inquiries.html">Rental Inquiries</a>
     </nav>
   </header>
 
   <main>
     <section class="hero">
-      <h1>Rent farming tools from farmers in Bukidnon</h1>
-      <p>
-        Browse tillers, water pumps, generators, and sprayers by category and
-        daily rate, or list your idle tools for others to borrow.
-      </p>
-      <a href="app.html" class="button-link">Rent a tool</a>
-      <a href="pages/lend.html" class="button-link">Lend a tool</a>
+      <div class="hero-copy">
+        <p class="hero-eyebrow">ANI LEND · BUKIDNON</p>
+        <h1>Rent farming tools from farmers in Bukidnon</h1>
+        <p>
+          Browse tillers, water pumps, generators, and sprayers by category and
+          daily rate, or list your idle tools for others to borrow.
+        </p>
+        <div class="hero-actions">
+          <a href="app.html" class="button-link">Rent a tool</a>
+          <a href="pages/lend.html" class="button-link secondary-link">Lend a tool</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="images/tiller-farm.jpg" alt="A farmer preparing a rice field with a power tiller" />
+        <p class="hero-photo-caption">Tools shared by local farmers</p>
+      </div>
     </section>
 
     <section class="categories">
       <h2>Browse by category</h2>
       <ul>
-        <li><a href="app.html?category=Tillers">Tillers</a></li>
-        <li><a href="app.html?category=Water%20Pumps">Water Pumps</a></li>
-        <li><a href="app.html?category=Generators">Generators</a></li>
-        <li><a href="app.html?category=Sprayers">Sprayers</a></li>
-        <li><a href="app.html?category=Harvesters">Harvesters</a></li>
+        <li>
+          <a class="category-card" href="app.html?category=Tillers">
+            <img src="images/compact-tiller.jpg" alt="" loading="lazy" />
+            <span>Tillers</span>
+          </a>
+        </li>
+        <li>
+          <a class="category-card" href="app.html?category=Water%20Pumps">
+            <img src="images/irrigation-pump-set.jpg" alt="" loading="lazy" />
+            <span>Water Pumps</span>
+          </a>
+        </li>
+        <li>
+          <a class="category-card" href="app.html?category=Generators">
+            <img src="images/compact-generator.jpg" alt="" loading="lazy" />
+            <span>Generators</span>
+          </a>
+        </li>
+        <li>
+          <a class="category-card" href="app.html?category=Sprayers">
+            <img src="images/knapsack-sprayer.jpg" alt="" loading="lazy" />
+            <span>Sprayers</span>
+          </a>
+        </li>
+        <li>
+          <a class="category-card" href="app.html?category=Harvesters">
+            <img src="images/combine-harvester-fallback.jpg" alt="" loading="lazy" />
+            <span>Harvesters</span>
+          </a>
+        </li>
       </ul>
     </section>
 
-    <section id="about">
-      <h2>About Us</h2>
-      <p>
-        AniLend helps small-scale farmers in Bukidnon rent tillers, water
-        pumps, generators, and sprayers for short-term or seasonal work.
-        Farmers with idle tools can list them with a daily rate. Farmers who
-        need a tool can filter by category, check the pickup location, and
-        send a rental inquiry.
-      </p>
+    <section class="home-about" aria-labelledby="about-title">
+      <div class="home-about-copy">
+        <p class="home-about-eyebrow">ABOUT ANILEND</p>
+        <h2 id="about-title">Making useful tools easier to share</h2>
+        <p>
+          AniLend is a student-built MVP for small-scale farmers in Bukidnon.
+          It explores how a local catalog could help farmers find equipment
+          for short-term work and help owners offer tools that might otherwise
+          sit idle.
+        </p>
+        <p>
+          Browse sample tools, check pickup details, send a rental inquiry, or
+          list equipment to lend. This is a front-end demo: listings and
+          inquiries stay in this browser and do not contact real users.
+        </p>
+      </div>
+      <div class="home-about-highlights" aria-label="AniLend features">
+        <div>
+          <strong>Browse locally</strong>
+          <span>Find sample tools by category, name, and daily rate.</span>
+        </div>
+        <div>
+          <strong>Request a rental</strong>
+          <span>Choose dates and view an estimated rental total.</span>
+        </div>
+        <div>
+          <strong>Share equipment</strong>
+          <span>List idle tools and manage incoming requests.</span>
+        </div>
+      </div>
     </section>
   </main>
 </body>
