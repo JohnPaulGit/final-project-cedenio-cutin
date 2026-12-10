@@ -4,25 +4,19 @@ AniLend helps farmers in Bukidnon find and share farming equipment locally.
 
 ## Problem
 
-- Small-scale farmers in Bukidnon may need tools for short periods but cannot afford to buy every piece of equipment.
-- Farmers with idle equipment need a way to show nearby farmers what they can lend.
+Farmers may need tools such as tillers, water pumps, generators, and sprayers for short periods, making it costly to buy equipment they use only occasionally. Meanwhile, farmers who own these tools may leave them idle between uses and need a convenient way to offer them to other local farmers.
 
 ## Target Users
 
-- Small-scale farmers in Bukidnon looking to rent equipment
-- Farmers in Bukidnon who have idle tools to lend
+Farmers who need equipment for short-term use or want to lend out equipment they own.
 
 ## Solution
 
-Farmers can browse and filter equipment, view tool details and pickup
-locations, and send rental requests. Owners can list tools with photos, rates,
-descriptions, condition notes, and pickup municipalities. The starter catalog
-includes sample tools across four categories; Harvesters starts empty to
-demonstrate the catalog's no-results message.
+AniLend lets farmers browse and filter equipment by category, keyword, and daily rate; view photos, condition, and pickup locations; and submit rental inquiries for a date range with an estimated total. Farmers can also list equipment with photos, a daily rate, details, and a pickup municipality, then manage incoming inquiries. Listings and inquiries are stored in the current browser; the demo has no accounts or backend.
 
 ## Main Feature
 
-Help farmers find local tools to rent and let other farmers list equipment they can lend.
+Farmers find and request equipment to rent, while also listing their own equipment and managing the rental inquiries they receive.
 
 ## Pages
 

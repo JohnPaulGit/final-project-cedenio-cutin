@@ -36,8 +36,10 @@ const tools = [
     category: "Tillers",
     dailyRate: 700,
     photos: ["images/tiller.jpg"],
+    description:
+      "A walk-behind rotary tiller for loosening and preparing soil in small plots and garden beds.",
     condition:
-      "Good working condition. Blades sharpened last month; starts easily.",
+      "Starts and runs. Blades show light wear; check them before use.",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "",
   },
@@ -47,7 +49,10 @@ const tools = [
     category: "Tillers",
     dailyRate: 450,
     photos: ["images/power-tiller-field.jpg"],
-    condition: "",
+    description:
+      "A compact power tiller suited to narrow plots and routine soil preparation.",
+    condition:
+      "Used, with surface wear on the frame. Controls and blades are present.",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "Purok 2, Tankulan",
   },
@@ -57,7 +62,10 @@ const tools = [
     category: "Tillers",
     dailyRate: 1200,
     photos: ["images/tiller-farm.jpg", "images/tiller-second-view.jpg"],
-    condition: "",
+    description:
+      "A larger power tiller for preparing wider fields and heavier soil.",
+    condition:
+      "Engine starts and tines are fitted. Clean soil from the blades after use.",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "Purok 2, Tankulan",
   },
@@ -67,7 +75,10 @@ const tools = [
     category: "Water Pumps",
     dailyRate: 350,
     photos: categoryPhotoSets["Water Pumps"],
-    condition: "",
+    description:
+      "A gasoline-powered pump for moving water to small fields, gardens, or drainage areas.",
+    condition:
+      "Pump and hose connections are included. Check the fuel and prime the pump before use.",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "Purok 2, Tankulan",
   },
@@ -77,7 +88,10 @@ const tools = [
     category: "Water Pumps",
     dailyRate: 500,
     photos: ["images/water-pump-engine.jpg"],
-    condition: "",
+    description:
+      "A diesel water pump for irrigation and transferring water over longer work periods.",
+    condition:
+      "Engine shows normal use marks. Inspect the intake and outlet hoses before starting.",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "Purok 2, Tankulan",
   },
@@ -87,7 +101,10 @@ const tools = [
     category: "Water Pumps",
     dailyRate: 650,
     photos: ["images/submersible-pump.jpg"],
-    condition: "",
+    description:
+      "A submersible pump for drawing water from wells, tanks, or flooded areas.",
+    condition:
+      "Cable and pump body are included. Check the power cable and seals before submerging.",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "Purok 2, Tankulan",
   },
@@ -97,7 +114,10 @@ const tools = [
     category: "Generators",
     dailyRate: 800,
     photos: categoryPhotoSets.Generators,
-    condition: "",
+    description:
+      "A portable generator for temporary power at a farm, work site, or outdoor location.",
+    condition:
+      "Starts and produces power. Check the oil level and outlets before connecting equipment.",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "Purok 2, Tankulan",
   },
@@ -107,7 +127,10 @@ const tools = [
     category: "Generators",
     dailyRate: 400,
     photos: ["images/compact-generator.jpg"],
-    condition: "",
+    description:
+      "A compact generator for powering a few small tools or lights away from a mains supply.",
+    condition:
+      "Used with minor casing marks. Keep vents clear and test the outlets before use.",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "Purok 2, Tankulan",
   },
@@ -117,7 +140,10 @@ const tools = [
     category: "Generators",
     dailyRate: 1500,
     photos: ["images/diesel-generator.jpg"],
-    condition: "",
+    description:
+      "A diesel generator for supplying power to farm equipment during longer jobs.",
+    condition:
+      "Frame shows signs of use. Check fuel, oil, and grounding before operation.",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "Purok 2, Tankulan",
   },
@@ -127,6 +153,8 @@ const tools = [
     category: "Sprayers",
     dailyRate: 250,
     photos: categoryPhotoSets.Sprayers,
+    description:
+      "A backpack sprayer for applying water or crop treatments across small fields and garden rows.",
     condition: "Clean tank and working pump; straps are in good condition.",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "",
@@ -137,7 +165,10 @@ const tools = [
     category: "Tillers",
     dailyRate: 550,
     photos: ["images/compact-tiller.jpg"],
-    condition: "",
+    description:
+      "A compact agricultural tiller for turning soil and preparing planting beds.",
+    condition:
+      "Used machine with visible paint wear. Check the tines and fasteners before use.",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "",
   },
@@ -147,7 +178,10 @@ const tools = [
     category: "Water Pumps",
     dailyRate: 750,
     photos: ["images/irrigation-pump-set.jpg"],
-    condition: "",
+    description:
+      "An irrigation pump set for moving water from a source to crop rows or storage tanks.",
+    condition:
+      "Pump set is shown with its drive and connections. Inspect hoses and fittings before operation.",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "",
   },
@@ -157,7 +191,10 @@ const tools = [
     category: "Generators",
     dailyRate: 950,
     photos: ["images/gasoline-generators.jpg"],
-    condition: "",
+    description:
+      "A gasoline generator set for temporary farm power and operating small electric equipment.",
+    condition:
+      "Shows ordinary handling marks. Check the fuel, oil, and power outlets before use.",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "",
   },
@@ -167,7 +204,10 @@ const tools = [
     category: "Sprayers",
     dailyRate: 300,
     photos: ["images/knapsack-sprayer.jpg"],
-    condition: "",
+    description:
+      "A manual knapsack sprayer for applying crop treatments to plants and garden rows.",
+    condition:
+      "Tank and straps are present. Check the hose, seals, and nozzle for leaks before filling.",
     municipality: "Manolo Fortich, Bukidnon",
     streetAddress: "",
   },
