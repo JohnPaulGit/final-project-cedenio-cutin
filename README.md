@@ -14,7 +14,11 @@ AniLend helps farmers in Bukidnon find and share farming equipment locally.
 
 ## Solution
 
-Farmers can browse and filter equipment, view tool details and pickup locations, and send rental requests. Owners can list tools with photos, rates, descriptions, condition notes, and pickup municipalities.
+Farmers can browse and filter equipment, view tool details and pickup
+locations, and send rental requests. Owners can list tools with photos, rates,
+descriptions, condition notes, and pickup municipalities. The starter catalog
+includes sample tools across four categories; Harvesters starts empty to
+demonstrate the catalog's no-results message.
 
 ## Main Feature
 
@@ -34,7 +38,7 @@ Help farmers find local tools to rent and let other farmers list equipment they 
 
 ## Live Link
 
-Not deployed yet.
+[Open AniLend](https://johnpaulgit.github.io/final-project-cedenio-cutin/index.html)
 
 ## Run locally
 
@@ -69,5 +73,10 @@ copies are resized versions for the interface:
 - "Honda EU7000IS Inverter Generator" by QuietHut, via [Flickr](https://www.flickr.com/photos/154900222@N05/40229947292), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 - "Diesel generators at ATR" by Idaho National Laboratory, via [Flickr](https://www.flickr.com/photos/30369883@N03/9193594289), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 - "1960. Backpack sprayer used to treat blister rust with Actidione. Control spray test at Oregon State University, Corvallis, Oregon." by USDA Forest Service, via [Flickr](https://www.flickr.com/photos/151887236@N05/46216108454), [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/).
+- "Agricultural tiller at Feeringbury Manor, Feering Essex England 1" by Acabashi, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Agricultural_tiller_at_Feeringbury_Manor,_Feering_Essex_England_1.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- "Agricultural irrigation pump set with borewell, Vrindavan, Uttar Pradesh, India" by Gannu03, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Agricultural_irrigation_pump_set_with_borewell,_Vrindavan,_Uttar_Pradesh,_India.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- "Gasoline-powered portable generators (5884715763)" by the National Institute of Standards and Technology, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gasoline-powered_portable_generators_(5884715763).jpg), public domain.
+- "Knapsack sprayer" by Safapalanadan94, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Knapsack_sprayer.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- "Combine Harvester at Corston Field Farm" by Maurice Pullin, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Combine_Harvester_at_Corston_Field_Farm_-_geograph.org.uk_-_956405.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
 
 User-uploaded listing photos are supplied by the listing owner.
