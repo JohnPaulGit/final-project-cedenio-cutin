@@ -12,7 +12,7 @@ Farmers who need equipment for short-term use or want to lend out equipment they
 
 ## Solution
 
-AniLend lets farmers browse and filter equipment by category, keyword, and daily rate; view photos, condition, and pickup locations; and submit rental inquiries for a date range with an estimated total. Farmers can also list equipment with photos, a daily rate, details, and a pickup municipality, then manage incoming inquiries. Listings and inquiries are stored in the current browser; the demo has no accounts or backend.
+AniLend lets farmers browse and filter equipment by category, keyword, and daily rate; view photos, condition, and pickup locations; and submit rental inquiries for a date range with an estimated total. Farmers can also list equipment with photos, a daily rate, details, and a pickup municipality, including items that do not fit an existing category under Other Farm Equipment. Listings and inquiries are stored in the current browser; the demo has no accounts or backend.
 
 ## Main Feature
 
@@ -23,7 +23,7 @@ Farmers find and request equipment to rent, while also listing their own equipme
 - Homepage (`index.html`): Introduces AniLend and links to equipment categories.
 - App page (`app.html`): Shows the catalog with search, category, and daily-rate filters.
 - Tool details (`pages/detail.html`): Shows tool photos, condition, pickup location, and a date-range rental request with an estimate.
-- Lend (`pages/lend.html`): Lets owners add a tool with photos, details, and a pickup municipality.
+- Lend (`pages/lend.html`): Lets owners add equipment with photos, details, a pickup municipality, and an Other Farm Equipment category for items that do not fit elsewhere.
 - Rental Inquiries (`pages/inquiries.html`): Lets owners review, accept, decline, and mark requests as returned.
 
 ## Team

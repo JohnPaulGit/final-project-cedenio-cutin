@@ -36,7 +36,7 @@
               <div class="listing-form-layout">
                 <section class="listing-photo-column" aria-label="Tool photos">
                   <label for="listing-photos">Photos (optional, up to 5)</label>
-                  <p id="listing-photos-help" class="field-help">Choose up to 5 photos. They are resized and compressed in this browser to fit 3 MB total. If you skip photos, a real category photo is used.</p>
+                  <p id="listing-photos-help" class="field-help">Choose up to 5 photos. They are resized and compressed in this browser to fit 3 MB total. If you skip photos, a category image is used.</p>
                   <input type="file" id="listing-photos" accept="image/*" multiple aria-describedby="listing-photos-help listing-photos-error" />
                   <p id="listing-photos-error" class="error-text" role="alert" hidden></p>
                   <div id="listing-photo-preview" class="listing-photo-gallery" aria-label="Selected photo previews">
@@ -50,16 +50,17 @@
 
                 <div class="listing-details-column">
                   <label for="listing-name">Tool name</label>
-                  <input type="text" id="listing-name" maxlength="80" placeholder="Example: Rotary Tiller" />
+                  <input type="text" id="listing-name" maxlength="80" placeholder="Example: Tractor or Rotary Tiller" />
 
                   <label for="listing-category">Category</label>
                   <select id="listing-category">
                     <option value="">Select a category</option>
-                    <option value="Tillers">Tillers</option>
-                    <option value="Water Pumps">Water Pumps</option>
-                    <option value="Generators">Generators</option>
-                    <option value="Sprayers">Sprayers</option>
-                    <option value="Harvesters">Harvesters</option>
+                    <option value="Field Machinery">Field Machinery</option>
+                    <option value="Water & Irrigation">Water &amp; Irrigation</option>
+                    <option value="Power Equipment">Power Equipment</option>
+                    <option value="Crop Care">Crop Care</option>
+                    <option value="Harvesting Equipment">Harvesting Equipment</option>
+                    <option value="Other Farm Equipment">Other Farm Equipment</option>
                   </select>
 
                   <label for="listing-rate">Daily rate (₱)</label>

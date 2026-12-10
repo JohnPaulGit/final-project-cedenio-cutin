@@ -59,7 +59,9 @@ US7: As a small-scale farmer, I want to submit a rental inquiry for a date range
 US8: As a small-scale farmer, I want to add an idle tool with details and optional photos so it appears in the demo catalog.
 - AC8.1: Given I enter valid required listing details, when I submit, then the listing appears in this browser's catalog with its description and pickup location.
 - AC8.2: Given a required detail is missing or the rate is not positive, when I submit, then an error appears and the listing is not saved.
-- AC8.3: Given I add up to five photos, when they are prepared for a listing, then they appear in order and are compressed to fit within 3 MB total; more than five photos or an unreadable image shows an error, and no-photo listings use a category photo.
+- AC8.3: Given I add up to five photos, when they are prepared for a listing, then they appear in order and are compressed to fit within 3 MB total; more than five photos or an unreadable image shows an error, and no-photo listings use a category image.
+- AC8.4: Given I list equipment such as a tractor, when I choose Field Machinery, then the listing appears under that catalog category.
+- AC8.5: Given my equipment does not fit another category, when I select Other Farm Equipment and submit a valid listing, then it appears under that catalog category with its entered name.
 
 US9: As a tool owner, I want to manage rental inquiries so that I can track requests through acceptance, decline, and return of the tool.
 - AC9.1: Given I open the Rental Inquiries page with requests, when I review them, then I see each tool, date range, and status; pending requests offer Accept/Decline and accepted requests offer Mark as returned.

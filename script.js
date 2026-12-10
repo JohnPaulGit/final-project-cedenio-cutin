@@ -8,18 +8,23 @@ function resolveAssetPath(path) {
 }
 
 const categoryImages = {
-  Tillers: "images/tiller.jpg",
-  "Water Pumps": "images/water-pump-irrigation.jpg",
-  Generators: "images/portable-generator.jpg",
-  Sprayers: "images/backpack-sprayer.jpg",
-  Harvesters: "images/combine-harvester-fallback.jpg",
+  "Field Machinery": "images/tiller.jpg",
+  "Water & Irrigation": "images/water-pump-irrigation.jpg",
+  "Power Equipment": "images/portable-generator.jpg",
+  "Crop Care": "images/backpack-sprayer.jpg",
+  "Harvesting Equipment": "images/combine-harvester-fallback.jpg",
+  "Other Farm Equipment": "images/other-farm-equipment.svg",
 };
 const categoryPhotoSets = {
-  Tillers: [categoryImages.Tillers, "images/power-tiller-field.jpg"],
-  "Water Pumps": [categoryImages["Water Pumps"]],
-  Generators: [categoryImages.Generators],
-  Sprayers: [categoryImages.Sprayers],
-  Harvesters: [categoryImages.Harvesters],
+  "Field Machinery": [
+    categoryImages["Field Machinery"],
+    "images/power-tiller-field.jpg",
+  ],
+  "Water & Irrigation": [categoryImages["Water & Irrigation"]],
+  "Power Equipment": [categoryImages["Power Equipment"]],
+  "Crop Care": [categoryImages["Crop Care"]],
+  "Harvesting Equipment": [categoryImages["Harvesting Equipment"]],
+  "Other Farm Equipment": [categoryImages["Other Farm Equipment"]],
 };
 
 const pickupLocations = {
@@ -33,7 +38,7 @@ const tools = [
   {
     id: 1,
     name: "Rotary Tiller",
-    category: "Tillers",
+    category: "Field Machinery",
     dailyRate: 700,
     photos: [
       "images/tiller.jpg",
@@ -50,7 +55,7 @@ const tools = [
   {
     id: 2,
     name: "Mini Power Tiller",
-    category: "Tillers",
+    category: "Field Machinery",
     dailyRate: 450,
     photos: ["images/power-tiller-field.jpg", "images/tiller-farm.jpg"],
     description:
@@ -63,7 +68,7 @@ const tools = [
   {
     id: 3,
     name: "Large Power Tiller",
-    category: "Tillers",
+    category: "Field Machinery",
     dailyRate: 1200,
     photos: ["images/tiller-farm.jpg", "images/tiller-second-view.jpg"],
     description:
@@ -76,7 +81,7 @@ const tools = [
   {
     id: 4,
     name: "Gasoline Water Pump",
-    category: "Water Pumps",
+    category: "Water & Irrigation",
     dailyRate: 350,
     photos: ["images/water-pump-irrigation.jpg", "images/water-pump-engine.jpg"],
     description:
@@ -89,7 +94,7 @@ const tools = [
   {
     id: 5,
     name: "Diesel Water Pump",
-    category: "Water Pumps",
+    category: "Water & Irrigation",
     dailyRate: 500,
     photos: ["images/water-pump-engine.jpg", "images/irrigation-pump-set.jpg"],
     description:
@@ -102,7 +107,7 @@ const tools = [
   {
     id: 6,
     name: "Submersible Water Pump",
-    category: "Water Pumps",
+    category: "Water & Irrigation",
     dailyRate: 650,
     photos: ["images/submersible-pump.jpg", "images/water-pump-irrigation.jpg"],
     description:
@@ -115,7 +120,7 @@ const tools = [
   {
     id: 7,
     name: "Portable Generator",
-    category: "Generators",
+    category: "Power Equipment",
     dailyRate: 800,
     photos: ["images/portable-generator.jpg", "images/gasoline-generators.jpg"],
     description:
@@ -128,7 +133,7 @@ const tools = [
   {
     id: 8,
     name: "Compact Generator",
-    category: "Generators",
+    category: "Power Equipment",
     dailyRate: 400,
     photos: ["images/compact-generator.jpg", "images/portable-generator.jpg"],
     description:
@@ -141,7 +146,7 @@ const tools = [
   {
     id: 9,
     name: "Diesel Generator",
-    category: "Generators",
+    category: "Power Equipment",
     dailyRate: 1500,
     photos: ["images/diesel-generator.jpg", "images/gasoline-generators.jpg"],
     description:
@@ -154,7 +159,7 @@ const tools = [
   {
     id: 10,
     name: "Backpack Power Sprayer",
-    category: "Sprayers",
+    category: "Crop Care",
     dailyRate: 250,
     photos: ["images/backpack-sprayer.jpg", "images/knapsack-sprayer.jpg"],
     description:
@@ -166,7 +171,7 @@ const tools = [
   {
     id: 11,
     name: "Compact Agricultural Tiller",
-    category: "Tillers",
+    category: "Field Machinery",
     dailyRate: 550,
     photos: ["images/compact-tiller.jpg", "images/tiller.jpg"],
     description:
@@ -179,7 +184,7 @@ const tools = [
   {
     id: 12,
     name: "Irrigation Pump Set",
-    category: "Water Pumps",
+    category: "Water & Irrigation",
     dailyRate: 750,
     photos: [
       "images/irrigation-pump-set.jpg",
@@ -196,7 +201,7 @@ const tools = [
   {
     id: 13,
     name: "Gasoline Generator Set",
-    category: "Generators",
+    category: "Power Equipment",
     dailyRate: 950,
     photos: [
       "images/gasoline-generators.jpg",
@@ -213,7 +218,7 @@ const tools = [
   {
     id: 14,
     name: "Knapsack Sprayer",
-    category: "Sprayers",
+    category: "Crop Care",
     dailyRate: 300,
     photos: ["images/knapsack-sprayer.jpg", "images/backpack-sprayer.jpg"],
     description:
@@ -252,7 +257,19 @@ function escapeHtml(value) {
 }
 
 // Tools added through the Lend page, combined with the sample tools above.
-const lentTools = loadList("lentTools");
+const legacyCategoryMap = {
+  Tillers: "Field Machinery",
+  "Water Pumps": "Water & Irrigation",
+  Generators: "Power Equipment",
+  Sprayers: "Crop Care",
+  Harvesters: "Harvesting Equipment",
+};
+const lentTools = loadList("lentTools").map(function (tool) {
+  return {
+    ...tool,
+    category: legacyCategoryMap[tool.category] || tool.category,
+  };
+});
 const allTools = tools.concat(lentTools);
 
 // Every rental inquiry submitted so far.
