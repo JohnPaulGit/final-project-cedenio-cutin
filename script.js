@@ -39,7 +39,7 @@ const tools = [
     id: 1,
     name: "Rotary Tiller",
     category: "Field Machinery",
-    dailyRate: 850,
+    dailyRate: 300,
     photos: [
       "images/tiller.jpg",
       "images/power-tiller-field.jpg",
@@ -56,7 +56,7 @@ const tools = [
     id: 2,
     name: "Mini Power Tiller",
     category: "Field Machinery",
-    dailyRate: 650,
+    dailyRate: 250,
     photos: ["images/power-tiller-field.jpg", "images/tiller-farm.jpg"],
     description:
       "A compact power tiller suited to narrow plots and routine soil preparation.",
@@ -69,7 +69,7 @@ const tools = [
     id: 3,
     name: "Large Power Tiller",
     category: "Field Machinery",
-    dailyRate: 1500,
+    dailyRate: 500,
     photos: ["images/tiller-farm.jpg", "images/tiller-second-view.jpg"],
     description:
       "A larger power tiller for preparing wider fields and heavier soil.",
@@ -82,7 +82,7 @@ const tools = [
     id: 4,
     name: "Gasoline Water Pump",
     category: "Water & Irrigation",
-    dailyRate: 550,
+    dailyRate: 200,
     photos: ["images/water-pump-irrigation.jpg", "images/water-pump-engine.jpg"],
     description:
       "A gasoline-powered pump for moving water to small fields, gardens, or drainage areas.",
@@ -95,7 +95,7 @@ const tools = [
     id: 5,
     name: "Diesel Water Pump",
     category: "Water & Irrigation",
-    dailyRate: 700,
+    dailyRate: 250,
     photos: ["images/water-pump-engine.jpg", "images/irrigation-pump-set.jpg"],
     description:
       "A diesel water pump for irrigation and transferring water over longer work periods.",
@@ -108,7 +108,7 @@ const tools = [
     id: 6,
     name: "Submersible Water Pump",
     category: "Water & Irrigation",
-    dailyRate: 700,
+    dailyRate: 200,
     photos: ["images/submersible-pump.jpg", "images/water-pump-irrigation.jpg"],
     description:
       "A submersible pump for drawing water from wells, tanks, or flooded areas.",
@@ -121,7 +121,7 @@ const tools = [
     id: 7,
     name: "Portable Generator",
     category: "Power Equipment",
-    dailyRate: 900,
+    dailyRate: 350,
     photos: ["images/portable-generator.jpg", "images/gasoline-generators.jpg"],
     description:
       "A portable generator for temporary power at a farm, work site, or outdoor location.",
@@ -134,7 +134,7 @@ const tools = [
     id: 8,
     name: "Compact Generator",
     category: "Power Equipment",
-    dailyRate: 500,
+    dailyRate: 200,
     photos: ["images/compact-generator.jpg", "images/portable-generator.jpg"],
     description:
       "A compact generator for powering a few small tools or lights away from a mains supply.",
@@ -147,7 +147,7 @@ const tools = [
     id: 9,
     name: "Diesel Generator",
     category: "Power Equipment",
-    dailyRate: 1800,
+    dailyRate: 600,
     photos: ["images/diesel-generator.jpg", "images/gasoline-generators.jpg"],
     description:
       "A diesel generator for supplying power to farm equipment during longer jobs.",
@@ -160,7 +160,7 @@ const tools = [
     id: 10,
     name: "Backpack Power Sprayer",
     category: "Crop Care",
-    dailyRate: 250,
+    dailyRate: 100,
     photos: ["images/backpack-sprayer.jpg", "images/knapsack-sprayer.jpg"],
     description:
       "A backpack sprayer for applying water or crop treatments across small fields and garden rows.",
@@ -172,7 +172,7 @@ const tools = [
     id: 11,
     name: "Compact Agricultural Tiller",
     category: "Field Machinery",
-    dailyRate: 650,
+    dailyRate: 250,
     photos: ["images/compact-tiller.jpg", "images/tiller.jpg"],
     description:
       "A compact agricultural tiller for turning soil and preparing planting beds.",
@@ -185,7 +185,7 @@ const tools = [
     id: 12,
     name: "Irrigation Pump Set",
     category: "Water & Irrigation",
-    dailyRate: 850,
+    dailyRate: 300,
     photos: [
       "images/irrigation-pump-set.jpg",
       "images/water-pump-irrigation.jpg",
@@ -202,7 +202,7 @@ const tools = [
     id: 13,
     name: "Gasoline Generator Set",
     category: "Power Equipment",
-    dailyRate: 1000,
+    dailyRate: 400,
     photos: [
       "images/gasoline-generators.jpg",
       "images/portable-generator.jpg",
@@ -219,7 +219,7 @@ const tools = [
     id: 14,
     name: "Knapsack Sprayer",
     category: "Crop Care",
-    dailyRate: 300,
+    dailyRate: 100,
     photos: ["images/knapsack-sprayer.jpg", "images/backpack-sprayer.jpg"],
     description:
       "A manual knapsack sprayer for applying crop treatments to plants and garden rows.",
